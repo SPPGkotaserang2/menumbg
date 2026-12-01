@@ -897,5 +897,35 @@
             "Ayam bumbu kecap dan tahu bumbu kecap/balado menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
             "Cah wortel kol dan buah anggur muscat kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
+    },
+    "des1": {
+        "items": [
+            "Nasi",
+            "Fried Chicken",
+            "Tempe goreng ketumbar",
+            "Cah wortel sawi putih",
+            "Buah Kelengkeng",
+            "Sambal Geprek"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "789 kkal",
+                "protein": "33,5 gram",
+                "lemak": "23,2 gram",
+                "karbo": "112,9 gram",
+                "serat": "4,5 gram"
+            },
+            "kecil": {
+                "energi": "642,9 kkal",
+                "protein": "30,5 gram",
+                "lemak": "23 gram",
+                "karbo": "73,1 gram",
+                "serat": "3,9 gram"
+            }
+        },
+        "benefits": [
+            "Fried chicken dan tempe goreng ketumbar menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
+            "Cah wortel sawi putih dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+        ]
     }
 }
