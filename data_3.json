@@ -927,5 +927,36 @@
             "Fried chicken dan tempe goreng ketumbar menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
             "Cah wortel sawi putih dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
+    },
+
+    "des2": {
+        "items": [
+            "Nasi",
+            "Ikan Lele kremes",
+            "Timun Potong",
+            "Tahu sc teriyaki",
+            "Jeruk",
+            "Sambal Tomat (porsi besar)"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "687,6 kkal",
+                "protein": "23,3 gram",
+                "lemak": "23 gram",
+                "karbo": "106,1 gram",
+                "serat": "5,5 gram"
+            },
+            "kecil": {
+                "energi": "604 kkal",
+                "protein": "19,8 gram",
+                "lemak": "19 gram",
+                "karbo": "76 gram",
+                "serat": "4 gram"
+            }
+        },
+        "benefits": [
+            "Ikan lele kremes dan tahu saus teriyaki menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
+            "Timun potong dan buah jeruk kaya akan serat, vitamin C, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+        ]
     }
 }
