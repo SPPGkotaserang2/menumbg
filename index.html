@@ -2,2389 +2,1275 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPPG KOTA SERANG SERANG SERANG 2</title>
-    
-    <!-- Import Firebase SDK v11 (Modular Version) via CDN - Realtime Database -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-analytics.js";
-        import { getDatabase, ref, push, set, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyAF_JbbOQ9xgpNc3nT2ZPq5EJPGsEEm0Gw",
-            authDomain: "menu-baa2c.firebaseapp.com",
-            projectId: "menu-baa2c",
-            databaseURL: "https://menu-baa2c-default-rtdb.firebaseio.com",
-            storageBucket: "menu-baa2c.firebasestorage.app",
-            messagingSenderId: "596692233115",
-            appId: "1:596692233115:web:48b01412fa06a7a9824f3e",
-            measurementId: "G-YF1FV0Q4X3"
-        };
-
-        // Inisialisasi Firebase secara aman (Analytics opsional agar tidak menghambat device lama)
-        const app = initializeApp(firebaseConfig);
-        try {
-            if (!window.__LOW_SPEC_DEVICE__) {
-                getAnalytics(app);
-            }
-        } catch (e) {
-            // Abaikan jika analytics tidak didukung perangkat lama
-        }
-        const database = getDatabase(app);
-
-        // Ekspor ke variabel global agar fungsi di luar modul script dapat mengaksesnya secara aman
-        window.database = database;
-        window.dbRef = ref;
-        window.dbPush = push;
-        window.dbSet = set;
-        window.dbOnValue = onValue;
-        window.dbRunTransaction = runTransaction;
-
-        // Tandai bahwa modul Firebase sudah siap
-        window.isFirebaseReady = true;
-        document.dispatchEvent(new Event('firebase-ready'));
-    </script>
-
-    <!-- Deteksi Perangkat Awal (RAM 1GB+ / Android 1+ / Koneksi) Sebelum Render -->
-    <script>
-        (function detectDevicePerformance() {
-            var ua = navigator.userAgent || '';
-            var mem = navigator.deviceMemory || 0;
-            var cores = navigator.hardwareConcurrency || 0;
-            var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            var slowNet = false;
-
-            if (conn) {
-                if (conn.saveData || conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g') {
-                    slowNet = true;
-                }
-            }
-
-            var androidMatch = ua.match(/Android\s([0-9.]+)/i);
-            var androidVer = androidMatch ? parseFloat(androidMatch[1]) : 99;
-
-            var isLowSpec = false;
-            if ((mem > 0 && mem <= 2) || (cores > 0 && cores <= 2) || androidVer < 7 || slowNet) {
-                isLowSpec = true;
-            }
-
-            window.__LOW_SPEC_DEVICE__ = isLowSpec;
-            if (isLowSpec) {
-                document.documentElement.className += ' low-spec-mode';
-            }
-        })();
-    </script>
-    
+    <title>MENU MBG</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bgn-dark: #0b3c7b;
-            --bgn-blue: #0066c0;
-            --bgn-light: #e8f2fc;
-            --bgn-gold: #ffb703;
-            --text: #1a202c;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --success-hover: #059669;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow-subtle: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Arial, sans-serif;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; padding: 40px 15px; }
 
-        body {
-            background-color: #0b132b;
-            color: var(--text);
-            position: relative;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            -webkit-tap-highlight-color: transparent;
-        }
+        .wrapper { max-width: 800px; margin: 0 auto; }
 
-        .magic-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-            background: linear-gradient(135deg, #071026 0%, #112244 50%, #1c315e 100%);
-            overflow: hidden;
+        /* Card Elements */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); padding: 35px; box-shadow: var(--shadow-subtle);
+            margin-bottom: 25px; position: relative;
         }
+        .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .card-header h2 { font-size: 17px; font-weight: 700; color: var(--text-main); }
 
-        .petal {
-            position: absolute;
-            background: rgba(255, 183, 3, 0.45);
-            border-radius: 150% 0 150% 0;
-            animation: fallAnimation linear infinite;
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-            will-change: transform, opacity;
-        }
-
-        @keyframes fallAnimation {
-            0% {
-                transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.8);
-                opacity: 0;
-            }
-            20% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(110vh) translateX(80px) rotate(360deg) scale(1.2);
-                opacity: 0;
-            }
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--bgn-dark), var(--bgn-blue));
-            color: #ffffff;
+        /* Logo Lokal Preview Wrapper */
+        .upload-logo-container {
             text-align: center;
-            padding: 20px 16px;
-            box-shadow: 0 4px 20px rgba(0, 51, 102, 0.4);
-            flex-shrink: 0;
-            z-index: 10;
-        }
-
-        .sub-header {
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #b0d7ff;
-            margin-bottom: 4px;
-        }
-
-        .main-header {
-            font-size: 1.7rem;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-        }
-
-        .clock-bar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            text-align: center;
-            padding: 10px 16px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--bgn-dark);
-            border-bottom: 2px solid rgba(208, 226, 245, 0.5);
-            flex-shrink: 0;
-            z-index: 10;
-        }
-
-        .visitor-stats-bar {
-            background: rgba(11, 60, 123, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            color: #e0f2fe;
-            text-align: center;
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border-bottom: 2px solid rgba(255, 183, 3, 0.3);
-            flex-shrink: 0;
-            z-index: 10;
-        }
-        .visitor-stats-bar span {
-            color: var(--bgn-gold);
-            font-weight: 700;
-        }
-
-        .scrollable-content-area {
-            flex-grow: 1;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            scroll-behavior: smooth;
-            padding: 24px 0 40px 0;
-            z-index: 5;
-        }
-
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-
-        .date-picker-wrapper {
-            background: linear-gradient(135deg, var(--bgn-dark), var(--bgn-blue));
-            padding: 20px;
-            border-radius: 14px;
-            margin-bottom: 20px;
-            text-align: center;
-            box-shadow: 0 10px 25px rgba(0, 51, 102, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .date-picker-label {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #e0f2fe;
-            font-weight: 700;
-            display: block;
             margin-bottom: 10px;
         }
-
-        .date-picker-wrapper input[type="date"] {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: var(--text);
-            background: #ffffff;
-            outline: none;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .menu-card {
-            background: #ffffff;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-            border: 1px solid rgba(220, 231, 245, 0.8);
-            margin-bottom: 24px;
-        }
-
-        .menu-header {
-            background-color: var(--bgn-light);
-            padding: 18px 20px;
-            text-align: center;
-            border-bottom: 1px solid #d0e2f5;
-        }
-
-        .menu-title-tag {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            color: var(--bgn-blue);
-            font-weight: 700;
-            display: block;
-            margin-bottom: 4px;
-            letter-spacing: 1px;
-        }
-
-        .today-indicator {
-            display: inline-block;
-            background: #dbeafe;
-            color: var(--bgn-dark);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 14px;
-            margin-bottom: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            transition: all 0.2s;
-            border: 1px solid #bfdbfe;
-        }
-
-        .today-indicator:hover {
-            background: var(--bgn-blue);
-            color: #ffffff;
-        }
-
-        .menu-date-display {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--bgn-dark);
-        }
-
-        /* Ringkasan Rating Bintang Menu */
-        .menu-rating-summary {
-            margin-top: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #ffffff;
-            padding: 5px 12px;
-            border-radius: 20px;
-            border: 1px solid #cbd5e1;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--bgn-dark);
-        }
-
-        .rating-stars-display {
-            color: #f59e0b;
-            letter-spacing: 1px;
-            font-size: 1rem;
-        }
-
-        .image-wrapper {
-            width: 100%;
-            background: #0f172a;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 400px;
-            max-height: 600px;
-            overflow: hidden;
-        }
-
-        .image-wrapper img {
-            width: 100%;
-            height: auto;
-            max-height: 600px;
-            object-fit: contain;
-            display: block;
-        }
-
-        .info-section {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
-            margin-bottom: 24px;
-            border: 1px solid rgba(220, 231, 245, 0.8);
-        }
-
-        .info-section h3 {
-            font-size: 1.1rem;
-            color: var(--bgn-dark);
-            margin-bottom: 12px;
-            border-bottom: 2px solid var(--bgn-light);
-            padding-bottom: 6px;
-        }
-
-        .menu-items-list, .menu-benefits-list {
-            margin-left: 20px;
-            margin-bottom: 16px;
-            font-size: 0.95rem;
-            color: #334155;
-            line-height: 1.5;
-        }
-
-        .nutrition-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .nutrition-box {
-            background: var(--bgn-light);
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-        }
-
-        .nutrition-box h4 {
-            font-size: 0.9rem;
-            color: var(--bgn-dark);
-            margin-bottom: 6px;
-            border-bottom: 1px dashed #cbd5e1;
-            padding-bottom: 4px;
-        }
-
-        .nutrition-item {
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 4px;
-            color: #334155;
-        }
-
-        .nutrition-item span {
-            font-weight: 700;
-            color: var(--bgn-blue);
-        }
-
-        .empty-desc {
-            font-style: italic;
-            color: #94a3b8;
-            text-align: center;
-            padding: 15px 0;
-            font-size: 0.9rem;
-        }
-
-        .review-form {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .form-group label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #475569;
-        }
-
-        .form-group input, .form-group textarea {
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        /* Input Rating Bintang Interaktif */
-        .star-rating-input {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 0;
-        }
-
-        .star-btn {
-            background: none;
-            border: none;
-            font-size: 1.75rem;
-            line-height: 1;
-            cursor: pointer;
-            color: #cbd5e1;
-            padding: 2px;
-            transition: transform 0.15s ease, color 0.15s ease;
-        }
-
-        .star-btn.active {
-            color: #f59e0b;
-        }
-
-        .star-btn:active {
-            transform: scale(0.92);
-        }
-
-        .rating-label-text {
-            font-size: 0.82rem;
-            color: #64748b;
-            font-weight: 600;
-            margin-left: 6px;
-        }
-
-        /* Input Upload File & Voice Note */
-        .photo-upload-box {
-            border: 1px dashed #94a3b8;
-            background: #f8fafc;
-            border-radius: 8px;
-            padding: 10px 12px;
-        }
-
-        .media-controls-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .photo-upload-box input[type="file"] {
-            flex: 1;
-            min-width: 180px;
-            font-size: 0.84rem;
-            padding: 4px 0;
-            border: none;
-            background: transparent;
-        }
-
-        .btn-voice-rec {
-            background: #eff6ff;
-            color: var(--bgn-dark);
-            border: 1px solid #93c5fd;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn-voice-rec.recording {
-            background: #fee2e2;
-            color: #b91c1c;
-            border-color: #fca5a5;
-            animation: pulseRec 1.2s infinite;
-        }
-
-        @keyframes pulseRec {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.65; }
-        }
-
-        .photo-preview-wrap {
-            margin-top: 8px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .photo-preview-img {
-            width: 72px;
-            height: 72px;
+        .upload-logo-container img {
+            width: 80px;
+            height: 80px;
             object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            border: 3px solid var(--border);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            background: #fff;
         }
 
-        .file-badge-preview {
-            background: #e0f2fe;
-            color: var(--bgn-dark);
-            border: 1px solid #bae6fd;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
+        /* Live Date Badge */
+        .live-date-badge {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .live-date-badge span {
+            background: #e0e7ff;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 16px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 5px rgba(79, 70, 229, 0.1);
+        }
+
+        /* Form Controls */
+        .form-group { margin-bottom: 20px; }
+        label { font-size: 13px; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 8px; }
+        input[type="text"], input[type="password"], textarea, select {
+            width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius-md);
+            font-size: 14px; color: var(--text-main); background: #fff; transition: all 0.2s;
+        }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+        textarea { height: 260px; font-family: 'JetBrains Mono', monospace; font-size: 13px; resize: vertical; }
+
+        /* Upload Area */
+        .upload-dropbox {
+            border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 30px;
+            text-align: center; background: #fafafa; cursor: pointer; transition: all 0.2s;
+        }
+        .upload-dropbox:hover { background: #f8fafc; border-color: var(--primary); }
+        .upload-dropbox i { font-size: 32px; color: var(--text-muted); margin-bottom: 10px; }
+        .upload-dropbox p { font-size: 13px; color: var(--text-muted); }
+        input[type="file"] { display: none; }
+
+        /* Buttons */
+        .btn {
+            width: 100%; padding: 13px; border: none; border-radius: var(--radius-md); font-size: 14px;
+            font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; color: white;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: var(--success-hover); }
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: var(--danger-hover); }
+
+        .btn-admin-access {
+            background: #f1f5f9; border: 1px solid var(--border); color: var(--text-main);
+            padding: 10px 18px; border-radius: var(--radius-md); font-size: 13px; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
+        }
+        .btn-admin-access:hover { background: #e2e8f0; border-color: #cbd5e1; }
+
+        /* Status text */
+        .status { font-size: 13px; font-weight: 500; margin-top: 15px; display: flex; align-items: center; gap: 8px; }
+
+        /* Banner Pemberitahuan Sudah Upload */
+        .alert-already-uploaded {
+            background: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #065f46;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
             font-weight: 600;
-            max-width: 100%;
-            word-break: break-all;
-        }
-
-        .btn-remove-photo {
-            background: #fee2e2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-submit {
-            background: linear-gradient(135deg, var(--bgn-dark), var(--bgn-blue));
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.95rem;
-            box-shadow: 0 4px 12px rgba(0, 51, 102, 0.2);
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        .reviews-list-container {
-            margin-top: 16px;
+            font-size: 14px;
+            margin-bottom: 20px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            max-height: 560px;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
 
-        .review-item {
+        /* Auto Detect Preview Result Box */
+        .ai-preview-box {
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+        .ai-preview-box pre {
+            background: #0f172a;
+            color: #38bdf8;
             padding: 12px;
             border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin-top: 8px;
+            max-height: 220px;
         }
 
-        .review-user {
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--bgn-dark);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-            gap: 8px;
+        /* Image Preview Box inside Admin */
+        .preview-container {
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            text-align: center;
         }
+        .preview-container img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            object-fit: contain;
+        }
+        .preview-container p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Modal Overlay */
+        .modal-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px);
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-box { background: white; width: 100%; max-width: 420px; border-radius: var(--radius-lg); padding: 35px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+        .modal-box h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+        .modal-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
 
         .admin-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #0b3c7b, #0066c0);
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-left: 6px;
-            vertical-align: middle;
+            background: #d1fae5; color: #065f46; font-size: 12px; font-weight: 600;
+            padding: 4px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px;
         }
 
-        .review-stars {
-            color: #f59e0b;
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-            letter-spacing: 1px;
-        }
-
-        .review-time {
-            font-size: 0.75rem;
-            color: #94a3b8;
-            font-weight: 400;
-            flex-shrink: 0;
-        }
-
-        .review-text {
-            font-size: 0.9rem;
-            color: #334155;
-            word-break: break-word;
-            white-space: pre-line;
-            line-height: 1.45;
-        }
-
-        .review-photo {
-            margin-top: 8px;
-            max-width: 100%;
-            max-height: 240px;
-            width: auto;
-            height: auto;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            display: block;
-            cursor: pointer;
-        }
-
-        .review-video {
-            margin-top: 8px;
-            max-width: 100%;
-            max-height: 240px;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            display: block;
-            background: #000;
-        }
-
-        .review-audio {
-            margin-top: 8px;
-            width: 100%;
-            max-width: 320px;
-            height: 36px;
-            display: block;
-        }
-
-        .review-doc-link {
-            margin-top: 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #e0f2fe;
-            color: var(--bgn-dark);
-            border: 1px solid #bae6fd;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-            word-break: break-all;
-        }
-
-        /* Tombol Suka, Tidak Suka & Balas */
-        .review-actions {
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px dashed #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-review-action {
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #475569;
-            padding: 4px 10px;
-            border-radius: 16px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .btn-review-action:active {
-            transform: scale(0.96);
-        }
-
-        .btn-review-action.liked {
-            background: #e0f2fe;
-            border-color: var(--bgn-blue);
-            color: var(--bgn-dark);
-        }
-
-        .btn-review-action.disliked {
-            background: #fee2e2;
-            border-color: #f87171;
-            color: #b91c1c;
-        }
-
-        /* Form Balas Ulasan / Balasan */
-        .reply-form-box {
-            display: none;
-            margin-top: 10px;
-            padding: 10px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .reply-form-box.open {
-            display: flex;
-        }
-
-        .reply-form-box input[type="text"],
-        .reply-form-box textarea {
-            padding: 8px 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            outline: none;
-            width: 100%;
-        }
-
-        .reply-media-box {
-            border: 1px dashed #cbd5e1;
-            background: #f8fafc;
-            border-radius: 6px;
-            padding: 7px 9px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .reply-media-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .reply-media-row input[type="file"] {
-            flex: 1;
-            min-width: 150px;
-            font-size: 0.78rem;
-        }
-
-        .reply-form-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 8px;
-        }
-
-        .btn-reply-cancel {
-            background: #f1f5f9;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-reply-send {
-            background: var(--bgn-blue);
-            color: #ffffff;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-reply-send:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-
-        /* Daftar Balasan Bertingkat (Nested) */
-        .replies-container {
-            margin-top: 10px;
-            padding-left: 10px;
-            border-left: 2.5px solid #93c5fd;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .reply-item {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            padding: 8px 10px;
-        }
-
-        .reply-item.admin-reply {
-            background: #f0f9ff;
-            border-color: #bae6fd;
-        }
-
-        .reply-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--bgn-blue);
-            margin-bottom: 3px;
-        }
-
-        .reply-time {
-            font-size: 0.72rem;
-            color: #94a3b8;
-            font-weight: 400;
-            flex-shrink: 0;
-        }
-
-        .reply-text {
-            font-size: 0.85rem;
-            color: #334155;
-            word-break: break-word;
-            white-space: pre-line;
-            line-height: 1.4;
-        }
-
-        .no-review {
-            font-size: 0.85rem;
-            color: #94a3b8;
-            text-align: center;
-            font-style: italic;
-            padding: 10px;
-        }
-
-        /* Mode Ringan Otomatis untuk Perangkat RAM Kecil / Android Lama */
-        html.low-spec-mode .magic-bg-container,
-        html.low-spec-mode .petal {
-            display: none !important;
-        }
-
-        html.low-spec-mode body {
-            background-color: #0b132b;
-        }
-
-        html.low-spec-mode .clock-bar {
-            background: #ffffff;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        html.low-spec-mode .visitor-stats-bar {
-            background: #0b3c7b;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-        }
-
-        html.low-spec-mode .scrollable-content-area {
-            scroll-behavior: auto;
-        }
-
-        html.low-spec-mode header,
-        html.low-spec-mode .date-picker-wrapper,
-        html.low-spec-mode .menu-card,
-        html.low-spec-mode .info-section,
-        html.low-spec-mode .btn-submit,
-        html.low-spec-mode .date-picker-wrapper input[type="date"] {
-            box-shadow: none;
-        }
-
-        @media (max-width: 520px) {
-            .main-header {
-                font-size: 1.35rem;
-            }
-            .nutrition-grid {
-                grid-template-columns: 1fr;
-            }
-            .image-wrapper {
-                min-height: 240px;
-            }
-        }
+        .flex-row { display: flex; gap: 10px; }
+        .hidden { display: none !important; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0284c7; font-size: 12px; }
     </style>
 </head>
 <body>
 
-    <div class="magic-bg-container" id="magicBg"></div>
+<div class="wrapper">
 
-    <!-- BAGIAN ATAS (FREEZE / TETAP DIAM) -->
-    <header>
-        <div class="sub-header">Badan Gizi Nasional</div>
-        <h1 class="main-header">SPPG KOTA SERANG SERANG SERANG 2</h1>
-    </header>
-
-    <div class="clock-bar" id="liveClock">Memuat hari, tanggal, dan waktu...</div>
-
-    <div class="visitor-stats-bar" id="visitorStatsBar">
-        Pengunjung <span id="statsDateLabel">Hari Ini</span> : <span id="totalVisitorCount">...</span>
+    <!-- FORM INPUT TOKEN UTAMA -->
+    <div class="card" id="tokenCard">
+        <div class="upload-logo-container">
+            <img src="logo.png" alt="Logo Instansi" onerror="this.src='https://via.placeholder.com/80?text=LOGO'">
+        </div>
+        <div class="card-header" style="justify-content: center; border-bottom: none; margin-bottom: 10px;">
+            <h2 style="text-align: center;">SELAMAT DATANG DI SPPG KOTA SERANG 2</h2>
+        </div>
+        <p style="text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+            MASUKAN KODE YANG DI BERIKAN ADMIN
+        </p>
+        <div class="form-group">
+            <label for="inputTokenField">ISI KODE DI BAWAH INI</label>
+            <input type="password" id="inputTokenField" placeholder="">
+        </div>
+        <button class="btn btn-primary" onclick="saveInitialToken()">
+            <i class="fa-solid fa-key"></i> Masuk
+        </button>
+        <div id="tokenStatus" class="status"></div>
     </div>
 
-    <!-- BAGIAN KONTEN UTAMA (BISA BERGERAK/SCROLL OTOMATIS) -->
-    <div class="scrollable-content-area" id="scrollArea">
-        <main class="container">
-            <div class="date-picker-wrapper">
-                <span class="date-picker-label">Cari Menu & Statistik Tanggal Lain</span>
-                <input type="date" id="pilihTanggal" onchange="gantiMenuBerdasarkanPilihan(this.value)">
-            </div>
+    <!-- UTAMA (PUBLIK): UPLOAD FOTO OTOMATIS -->
+    <div class="card hidden" id="publicUploadCard">
+        <div class="upload-logo-container">
+            <img src="logo.png" alt="Logo Instansi" onerror="this.src='https://via.placeholder.com/80?text=LOGO'">
+        </div>
 
-            <div class="menu-card">
-                <div class="menu-header">
-                    <span class="menu-title-tag">Menu Makanan Bergizi</span>
-                    <div id="todayBadgeContainer"></div>
-                    <div class="menu-date-display" id="menuDateText">Memuat Tanggal...</div>
-                    <div class="menu-rating-summary" id="menuRatingSummary">
-                        <span class="rating-stars-display" id="avgStarsDisplay">☆☆☆☆☆</span>
-                        <span id="avgRatingText">0.0 (0 rating)</span>
-                    </div>
-                </div>
+        <div class="live-date-badge">
+            <span id="liveDateText"><i class="fa-solid fa-calendar-days"></i> </span>
+        </div>
 
-                <div class="image-wrapper">
-                    <img id="menuImage" src="" alt="Menu Makanan Bergizi" decoding="async" onerror="handleImageError(this)">
-                </div>
-            </div>
-
-            <div class="info-section">
-                <h3>🍽️ Komponen Menu Hari Ini</h3>
-                <div id="containerDescItems">
-                    <div class="empty-desc">Belum ada keterangan komponen menu untuk tanggal ini.</div>
-                </div>
-
-                <h3>📊 Analisis Kandungan Gizi</h3>
-                <div id="containerNutrition">
-                    <div class="empty-desc">Belum ada data analisis kandungan gizi.</div>
-                </div>
-
-                <h3>💡 Manfaat Kesehatan Menu</h3>
-                <div id="containerBenefits">
-                    <div class="empty-desc">Belum ada catatan manfaat kesehatan.</div>
+        <div class="card-header" style="justify-content: center; border-bottom: none; margin-bottom: 15px;">
+            <h2 style="text-align: center;">SPPG KOTA SERANG 2</h2>
+        </div>
+        
+        <!-- PEMBERITAHUAN JIKA SUDAH UPLOAD HARI INI -->
+        <div id="alreadyUploadedAlert" class="alert-already-uploaded hidden">
+            <i class="fa-solid fa-circle-check" style="font-size: 28px; color: #10b981;"></i>
+            <span style="font-size: 15px; font-weight: 700;">TERIMAKASIH, ANDA SUDAH UPLOAD HARI INI!</span>
+            <span style="font-size: 12px; font-weight: 400; color: #047857;">Silakan kembali lagi besok untuk mengunggah menu baru.</span>
+        </div>
+         
+        <!-- FORM UPLOAD -->
+        <div id="uploadFormSection">
+            <!-- PILIH FOLDER KHUSUS BULAN SEKARANG -->
+            <div class="form-group">
+              <div id="elemenSaya" style="display: none;">
+                 <label for="targetFolderSelect"><i class="fa-solid fa-folder-tree"></i> Pilih Folder Tujuan (Khusus Bulan Berjalan):</label>
+                <div class="flex-row">  
+                     </div>
+                    <select id="targetFolderSelect" onchange="onFolderSelectedFromUpload()">
+                        <option value="">-- Memuat folder bulan ini... --</option>
+                    </select>
+                    <button class="btn btn-primary" style="width: 110px;" onclick="loadGitHubFoldersForUpload()" title="Muat ulang folder">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
                 </div>
             </div>
-
-            <div class="info-section">
-                <h3>💬 Ulasan & Saran Publik</h3>
-                <form class="review-form" id="reviewForm" onsubmit="kirimUlasan(event)">
-                    <div class="form-group">
-                        <label for="inputNama">Nama / Identitas Pengguna</label>
-                        <input type="text" id="inputNama" placeholder="Masukkan nama Anda..." required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Rating Bintang Menu</label>
-                        <div class="star-rating-input" id="starRatingInput" role="group" aria-label="Rating Bintang Menu">
-                            <button type="button" class="star-btn active" data-val="1" onclick="pilihRatingBintang(1)" aria-label="1 bintang">★</button>
-                            <button type="button" class="star-btn active" data-val="2" onclick="pilihRatingBintang(2)" aria-label="2 bintang">★</button>
-                            <button type="button" class="star-btn active" data-val="3" onclick="pilihRatingBintang(3)" aria-label="3 bintang">★</button>
-                            <button type="button" class="star-btn active" data-val="4" onclick="pilihRatingBintang(4)" aria-label="4 bintang">★</button>
-                            <button type="button" class="star-btn active" data-val="5" onclick="pilihRatingBintang(5)" aria-label="5 bintang">★</button>
-                            <span class="rating-label-text" id="ratingLabelText">5 / 5 Bintang</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="inputPesan">Tulis Ulasan atau Saran Anda:</label>
-                        <textarea id="inputPesan" rows="3" placeholder="Bagikan tanggapan atau pertanyaan Anda mengenai menu hari ini..." required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="inputFotoUlasan">Lampiran Foto, Video, Dokumen, atau Pesan Suara (Opsional)</label>
-                        <div class="photo-upload-box">
-                            <div class="media-controls-row">
-                                <input type="file" id="inputFotoUlasan" accept="*/*" onchange="prosesPilihMediaUtama(event)">
-                                <button type="button" class="btn-voice-rec" id="btnVoiceUtama" onclick="toggleRekamVoice('utama')">🎤 Pesan Suara</button>
-                            </div>
-                            <div class="photo-preview-wrap" id="photoPreviewWrap">
-                                <img id="photoPreviewImg" class="photo-preview-img" src="" alt="Pratinjau Foto Ulasan" style="display:none;">
-                                <div id="filePreviewBadge" class="file-badge-preview" style="display:none;"></div>
-                                <button type="button" class="btn-remove-photo" onclick="hapusMediaUtama()">Hapus Lampiran</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn-submit" id="btnSubmitUlasan">Kirim Ulasan</button>
-                </form>
-
-                <h3 style="margin-top: 20px; font-size: 1rem;">Daftar Ulasan & Masukan Lainnya</h3>
-                <div class="reviews-list-container" id="reviewsListContainer"></div>
+            
+            <div id="elemenSaya" style="display: none;">
+            <div class="form-group">
+                <label for="filePathFile">Path File Lengkap (Folder/NamaFile):</label>
+                <input type="text" id="filePathFile" readonly style="background: #f1f5f9; font-weight: 600; color: var(--primary);">
+            </div> 
             </div>
-        </main>
+
+            <div class="form-group">
+                <label>Pilih Berkas:</label>
+                <div class="upload-dropbox" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p id="fileLabelText"><b>UNGGAH FOTO MENU</b></p>
+                    <input type="file" id="fileInput" accept="image/*" onchange="handleFileSelection(this)">
+                </div>
+            </div>
+
+            <button class="btn btn-success" id="btnUploadMain" onclick="uploadFileToGitHub()">
+                <i class="fa-solid fa-cloud-arrow-up"></i> UPLOAD FOTO MENU & DETEKSI OTOMATIS JSON
+            </button>
+            <div id="statusFile" class="status"></div>
+            <div id="statusAI" class="status"></div>
+            <div id="aiJsonPreviewBox" class="ai-preview-box hidden">
+                <strong><i class="fa-solid fa-robot"></i> Hasil Deteksi Otomatis (Masuk ke menu.json):</strong>
+                <pre id="aiJsonPreviewText"></pre>
+            </div>
+            <!-- Status Indikator WhatsApp Langsung di Web -->
+            <div id="statusWhatsApp" class="status"></div>
+        </div>
+
+        <div style="margin-top: 15px;">
+            <a href="https://menumbg-cyan.vercel.app/" target="_blank" class="btn btn-primary">
+                <i class="fa-solid fa-globe"></i> LIHAT FOTO MENU DISINI
+            </a>
+        </div>
+        
+        <div style="text-align: right; margin-top: 15px;">
+            <button onclick="resetToken()" style="background: none; border: none; color: var(--text-muted); font-size: 11px; cursor: pointer; text-decoration: underline;"></button>
+        </div>
     </div>
 
-    <script>
-        // KONFIGURASI TELEGRAM BOT API
-        var TELEGRAM_BOT_TOKEN = "9275207963:AAEAhUM1LoyVmhcCh3aUf2hhZUmqXICq2xg";
-        var TELEGRAM_CHAT_ID = "9212263609";
+    <!-- PANEL ADMIN -->
+    <div id="adminPanel" class="hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <span class="admin-badge"><i class="fa-solid fa-shield-halved"></i> Mode Administrator Aktif</span>
+            <button class="btn-admin-access" style="color: #dc2626; border-color: #fecaca;" onclick="logoutAdmin()">
+                <i class="fa-solid fa-right-from-bracket"></i> Keluar Admin
+            </button>
+        </div>
 
-        var isLowSpec = Boolean(window.__LOW_SPEC_DEVICE__);
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-code"></i>
+                <h2>file anda</h2>
+            </div>
 
-        function generateMagicElements() {
-            if (isLowSpec) return;
-            var container = document.getElementById('magicBg');
-            if (!container) return;
-            var jumlahKelopak = 12;
-            for (var i = 0; i < jumlahKelopak; i++) {
-                var petal = document.createElement('div');
-                petal.classList.add('petal');
-                var size = Math.random() * 12 + 8;
-                petal.style.width = size + 'px';
-                petal.style.height = (size * 1.4) + 'px';
-                petal.style.left = (Math.random() * 100) + 'vw';
-                petal.style.animationDuration = (Math.random() * 8 + 6) + 's';
-                petal.style.animationDelay = (Math.random() * 5) + 's';
-                container.appendChild(petal);
+            <div class="form-group">
+                <label for="repoFileSelect">Pilih File Langsung dari Repository:</label>
+                <div class="flex-row">
+                    <select id="repoFileSelect" onchange="onFileSelectedFromDropdown()">
+                        <option value="">-- Tunggu Update--</option>
+                    </select>
+                    <button class="btn btn-primary" style="width: 140px;" onclick="loadGitHubFileList()">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="filePathCode">Atau Ketik Path Manual:</label>
+                <div class="flex-row">
+                    <input type="text" id="filePathCode" placeholder="menu.json">
+                    <button class="btn btn-primary" style="width: 130px;" onclick="loadExistingCode()">Muat File</button>
+                </div>
+            </div>
+
+            <div id="imagePreviewBox" class="preview-container hidden">
+                <p><i class="fa-regular fa-image"></i> Pratinjau Gambar di Repository:</p>
+                <img id="adminImagePreview" src="" alt="Pratinjau Gambar">
+            </div>
+
+            <div class="form-group" id="codeEditorGroup" style="margin-top: 15px;">
+                <label for="codeContent">Isi Kode / Teks File (menu.json):</label>
+                <textarea id="codeContent" placeholder="Isi file akan muncul di sini..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn btn-primary" id="saveCodeBtn" onclick="updateCodeToGitHub()" style="flex: 1;">
+                    <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+                </button>
+                <button class="btn btn-danger" id="deleteFileBtn" onclick="deleteFileFromGitHub()" style="flex: 1;">
+                    <i class="fa-solid fa-trash-can"></i> Hapus File Ini
+                </button>
+            </div>
+
+            <div id="statusCode" class="status"></div>
+        </div>
+    </div>
+
+    <!-- TOMBOL AKSES PANEL ADMIN -->
+    <div style="text-align: center; margin-top: 25px; margin-bottom: 0;" id="adminTriggerWrapper">
+        <button class="btn-admin-access" onclick="openLoginModal()">
+            <i class="fa-solid fa-lock" id="lockIcon"></i> <span id="adminBtnText">Admin</span>
+        </button>
+    </div>
+
+</div>
+
+<!-- MODAL LOGIN ADMIN -->
+<div id="loginModal" class="modal-bg hidden">
+    <div class="modal-box">
+        <h3>Akses Admin</h3>
+        
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" id="adminUser" placeholder="Masukkan username">
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="adminPass" placeholder="Masukkan sandi">
+        </div>
+
+        <button class="btn btn-primary" onclick="processLogin()">Masuk</button>
+        <button class="btn btn-danger" style="margin-top: 10px;" onclick="closeLoginModal()">Batal</button>
+        <p id="loginStatus" class="status" style="color: #dc2626; margin-top: 12px;"></p>
+    </div>
+</div>
+
+<script>
+    // --- KONFIGURASI GITHUB REPOSITORY ---
+    const GITHUB_USERNAME = 'SPPGkotaserang2';
+    const GITHUB_REPO = 'menumbg';
+    const GITHUB_BRANCH = 'main'; 
+    const JSON_MENU_FILE = 'menu.json'; // Sumber & tujuan data JSON menu
+    // ------------------------------------
+
+    // --- KONFIGURASI WHATSAPP GATEWAY ---
+    const WHATSAPP_TOKEN = 'uJ8CF79nyQaJbPrVGeeE'; 
+    const WHATSAPP_TARGET = '6283111399112';
+    // ------------------------------------
+
+    const ADMIN_USER = 'Serang';
+    const ADMIN_PASS = 'Mandiri02srg';
+
+    // Cache data dari menu.json agar deteksi otomatis ikut memanfaatkan entri yang sudah ada
+    let menuJsonDataCache = {};
+
+    function getGitHubToken() {
+        return localStorage.getItem('github_token_sppg');
+    }
+
+    function saveInitialToken() {
+        const tokenInput = document.getElementById('inputTokenField').value.trim();
+        const statusEl = document.getElementById('tokenStatus');
+
+        if (!tokenInput) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Kode tidak boleh kosong!';
+            return;
+        }
+
+        localStorage.setItem('github_token_sppg', tokenInput);
+        statusEl.style.color = '#10b981';
+        statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Kode tersimpan! Memuat antarmuka...';
+
+        setTimeout(() => {
+            checkTokenAndBoot();
+        }, 800);
+    }
+
+    function resetToken() {
+        localStorage.removeItem('github_token_sppg');
+        location.reload();
+    }
+
+    function checkTokenAndBoot() {
+        const token = getGitHubToken();
+        const tokenCard = document.getElementById('tokenCard');
+        const publicUploadCard = document.getElementById('publicUploadCard');
+        const adminTriggerWrapper = document.getElementById('adminTriggerWrapper');
+
+        if (!token) {
+            tokenCard.classList.remove('hidden');
+            publicUploadCard.classList.add('hidden');
+            adminTriggerWrapper.classList.add('hidden');
+        } else {
+            tokenCard.classList.add('hidden');
+            publicUploadCard.classList.remove('hidden');
+            adminTriggerWrapper.classList.remove('hidden');
+            displayLiveDate();
+            loadMenuJsonReference(token);
+            loadGitHubFoldersForUpload();
+
+            if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+                toggleAdminMode(true);
             }
         }
-        generateMagicElements();
+    }
 
-        var listBulanSingkat = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des"];
-        var namaBulanPanjang = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-
-        var targetNamaFileAktif = "";
-        var pathFileLengkap = ""; 
-        var mencobaPng = false;
-        var databaseMenu = {};
-        var menuAktifSekarang = null;
-        var tanggalTeksAktif = "";
-        var ratingTerpilih = 5;
-
-        // State lampiran utama (foto / video / dokumen / voice note)
-        var mediaUtamaState = {
-            file: null,
-            dataUrl: "",
-            name: "",
-            mime: "",
-            kind: "" // 'image' | 'video' | 'audio' | 'document'
-        };
-
-        // State lampiran per form balasan (key = path node balasan)
-        var mediaBalasanMap = {};
-
-        // State perekam suara (MediaRecorder)
-        var activeRecorder = null;
-        var activeRecordTarget = null;
-        var activeRecordChunks = [];
-        var activeRecordStream = null;
-
-        var unsubscribeReviewsFn = null;
-        var unsubscribeVisitorFn = null;
-        var openReplyFormIds = {};
-
-        function jalankanSaatFirebaseSiap(callback) {
-            if (window.database && window.dbRef && window.dbOnValue) {
-                callback();
-                return;
+    // --- AMBIL DATA DARI FILE menu.json ---
+    async function loadMenuJsonReference(token) {
+        try {
+            const localRes = await fetch(`${JSON_MENU_FILE}?t=${Date.now()}`, { cache: 'no-store' });
+            if (localRes.ok) {
+                menuJsonDataCache = await localRes.json();
+                return menuJsonDataCache;
             }
-            var onReady = function() {
-                document.removeEventListener('firebase-ready', onReady);
-                callback();
-            };
-            document.addEventListener('firebase-ready', onReady);
+        } catch (e) {}
 
-            var timer = setInterval(function() {
-                if (window.database && window.dbRef && window.dbOnValue) {
-                    clearInterval(timer);
-                    document.removeEventListener('firebase-ready', onReady);
-                    callback();
-                }
-            }, 150);
-        }
-
-        function getNodeUlasanAktif() {
-            return 'reviews_' + targetNamaFileAktif.replace(/[\.]/g, '_');
-        }
-
-        // =====================================================================
-        // INTEGRASI PENGIRIMAN KE TELEGRAM (TEKS, FOTO, VIDEO, VOICE NOTE, DOKUMEN)
-        // =====================================================================
-        function kirimDataKeTelegram(opsi) {
-            if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return Promise.resolve();
-
-            var jenis = opsi.jenis || 'Ulasan Baru';
-            var nama = opsi.nama || 'Pengguna';
-            var pesan = opsi.pesan || '';
-            var rating = opsi.rating ? ('⭐ Rating: ' + opsi.rating + '/5\n') : '';
-            var waktu = opsi.waktu || '';
-            var tanggalMenu = tanggalTeksAktif || targetNamaFileAktif || '-';
-            var membalasKe = opsi.membalasKe ? ('↩️ Membalas: ' + opsi.membalasKe + '\n') : '';
-
-            var captionText =
-                '📌 ' + jenis + ' - SPPG KOTA SERANG 2\n' +
-                '📅 Menu Tanggal: ' + tanggalMenu + '\n' +
-                '👤 Nama: ' + nama + '\n' +
-                membalasKe +
-                rating +
-                '🕒 Waktu: ' + waktu + '\n' +
-                '💬 Pesan:\n' + pesan;
-
-            var baseUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN;
-            var mediaObj = opsi.media || null;
-
-            if (mediaObj && mediaObj.file) {
-                var formData = new FormData();
-                formData.append('chat_id', TELEGRAM_CHAT_ID);
-                if (captionText.length <= 1000) {
-                    formData.append('caption', captionText);
-                } else {
-                    formData.append('caption', captionText.substring(0, 997) + '...');
-                }
-
-                var endpoint = '/sendDocument';
-                var fieldName = 'document';
-
-                if (mediaObj.kind === 'image') {
-                    endpoint = '/sendPhoto';
-                    fieldName = 'photo';
-                } else if (mediaObj.kind === 'video') {
-                    endpoint = '/sendVideo';
-                    fieldName = 'video';
-                } else if (mediaObj.kind === 'audio') {
-                    endpoint = '/sendVoice';
-                    fieldName = 'voice';
-                }
-
-                formData.append(fieldName, mediaObj.file, mediaObj.name || 'lampiran_sppg');
-
-                return fetch(baseUrl + endpoint, {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(function(res) { return res.(); })
-                .then(function(data) {
-                    // Fallback ke sendDocument jika format audio/video tertentu ditolak endpoint khusus
-                    if (!data || !data.ok) {
-                        var fallbackForm = new FormData();
-                        fallbackForm.append('chat_id', TELEGRAM_CHAT_ID);
-                        fallbackForm.append('caption', captionText.substring(0, 1000));
-                        fallbackForm.append('document', mediaObj.file, mediaObj.name || 'lampiran_sppg');
-                        return fetch(baseUrl + '/sendDocument', {
-                            method: 'POST',
-                            body: fallbackForm
-                        }).catch(function() {});
-                    }
-                })
-                .catch(function(err) {
-                    console.warn('Gagal mengirim media ke Telegram:', err);
-                });
-            } else {
-                return fetch(baseUrl + '/sendMessage', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/' },
-                    body: .stringify({
-                        chat_id: TELEGRAM_CHAT_ID,
-                        text: captionText
-                    })
-                }).catch(function(err) {
-                    console.warn('Gagal mengirim teks ke Telegram:', err);
-                });
-            }
-        }
-
-        // =====================================================================
-        // FITUR AUTO-REPLY AI RAMAH & SOPAN (@admin)
-        // =====================================================================
-        function buatBalasanAIOtomatis(namaPengirim, teksPesan) {
-            var namaAman = (namaPengirim || 'Sahabat Gizi').trim();
-            var pesanLower = (teksPesan || '').toLowerCase();
-            var infoMenuSingkat = '';
-
-            if (menuAktifSekarang && Array.isArray(menuAktifSekarang.items) && menuAktifSekarang.items.length > 0) {
-                infoMenuSingkat = menuAktifSekarang.items.join(', ');
-            }
-
-            var isiJawaban = '';
-
-            if (/(halo|hai|assalamualaikum|selamat pagi|selamat siang|selamat sore|selamat malam|permisi)/i.test(pesanLower) && pesanLower.length < 45) {
-                isiJawaban = 'Halo Kak ' + namaAman + ', selamat datang di layanan informasi menu SPPG Kota Serang 2. Terima kasih sudah menyapa! Ada yang bisa kami bantu terkait menu makanan bergizi hari ini?';
-            } else if (/(apa menu|menunya apa|menu hari ini|lauk|sayur|buah|makanan apa|isinya apa)/i.test(pesanLower)) {
-                if (infoMenuSingkat) {
-                    isiJawaban = 'Terima kasih atas pertanyaannya, Kak ' + namaAman + '. Untuk menu pada tanggal ' + tanggalTeksAktif + ' terdiri dari: ' + infoMenuSingkat + '. Semoga berkenan dan bermanfaat ya Kak.';
-                } else {
-                    isiJawaban = 'Terima kasih atas pertanyaannya, Kak ' + namaAman + '. Detail komponen menu untuk tanggal ' + tanggalTeksAktif + ' sedang kami perbarui pada halaman ini. Silakan cek secara berkala ya Kak.';
-                }
-            } else if (/(gizi|kalori|energi|protein|lemak|karbo|serat|nutrisi|manfaat|sehat)/i.test(pesanLower)) {
-                if (menuAktifSekarang && menuAktifSekarang.nutrition && menuAktifSekarang.nutrition.besar) {
-                    var b = menuAktifSekarang.nutrition.besar;
-                    isiJawaban = 'Terima kasih sudah bertanya, Kak ' + namaAman + '. Kandungan gizi porsi besar pada menu ' + tanggalTeksAktif + ' mencakup Energi ' + (b.energi || '-') + ', Protein ' + (b.protein || '-') + ', Lemak ' + (b.lemak || '-') + ', Karbohidrat ' + (b.karbo || '-') + ', dan Serat ' + (b.serat || '-') + '. Rincian lengkap porsi besar & kecil juga tersedia di bagian Analisis Kandungan Gizi di atas.';
-                } else {
-                    isiJawaban = 'Terima kasih atas perhatiannya terhadap kandungan gizi, Kak ' + namaAman + '. Setiap menu SPPG Kota Serang 2 disusun mengikuti standar kebutuhan gizi seimbang Badan Gizi Nasional.';
-                }
-            } else if (/(jam|pukul|kapan|antar|distribusi|jadwal|pengiriman|datang|sampai)/i.test(pesanLower)) {
-                isiJawaban = 'Terima kasih atas pertanyaannya, Kak ' + namaAman + '. Distribusi makanan bergizi dilaksanakan sesuai jadwal operasional harian SPPG Kota Serang 2 ke masing-masing satuan pendidikan/penerima manfaat. Jika ada kendala ketepatan waktu di lokasi, silakan sampaikan detail sekolah/wilayahnya agar segera kami tindak lanjuti.';
-            } else if (/(alergi|pedas|pantang|tidak makan|khusus)/i.test(pesanLower)) {
-                isiJawaban = 'Terima kasih informasinya, Kak ' + namaAman + '. Catatan mengenai kondisi alergi atau kebutuhan khusus penerima manfaat sangat kami perhatikan. Mohon koordinasikan juga dengan pihak sekolah/pendamping setempat agar penyesuaian porsi dapat tercatat dengan baik.';
-            } else if (/(kurang|asin|tawar|dingin|basi|keras|saran|kritik|keluhan|masukan|perbaiki|kecewa)/i.test(pesanLower)) {
-                isiJawaban = 'Mohon maaf atas ketidaknyamanannya dan terima kasih banyak atas masukan yang membangun dari Kak ' + namaAman + '. Evaluasi ini langsung kami catat dan teruskan ke tim dapur serta ahli gizi SPPG Kota Serang 2 untuk peningkatan kualitas layanan ke depannya.';
-            } else if (/(enak|mantap|lezat|bagus|suka|terima kasih|makasih|keren|puas|segar)/i.test(pesanLower)) {
-                isiJawaban = 'Terima kasih banyak atas apresiasi dan dukungan hangatnya, Kak ' + namaAman + '! Senang sekali menu hari ini disukai. Kami akan terus menjaga kualitas rasa, kebersihan, dan nilai gizi di setiap sajian.';
-            } else if (teksPesan.indexOf('?') !== -1 || /(bagaimana|gimana|kenapa|mengapa|berapa|dimana|di mana|apakah|bolehkah|bisa)/i.test(pesanLower)) {
-                isiJawaban = 'Terima kasih atas pertanyaannya, Kak ' + namaAman + '. Pesan Anda sudah kami terima dengan baik dan akan segera ditindaklanjuti oleh tim pengelola SPPG Kota Serang 2. Apabila ada informasi tambahan yang ingin disampaikan, silakan balas komentar ini ya Kak.';
-            } else {
-                isiJawaban = 'Terima kasih banyak atas ulasan dan partisipasi Kak ' + namaAman + ' untuk menu SPPG Kota Serang 2. Masukan Anda sangat berarti bagi peningkatan kualitas pelayanan gizi kami.';
-            }
-
-            return isiJawaban + '\n\n#admin @admin';
-        }
-
-        function kirimBalasanOtomatisAI(dbPathReplies, namaPengirim, pesanPengirim) {
-            if (!window.database || !window.dbRef || !window.dbPush || !window.dbSet) return;
-            if (!namaPengirim || namaPengirim.toLowerCase().indexOf('@admin') !== -1) return;
-
-            var teksBalasanAI = buatBalasanAIOtomatis(namaPengirim, pesanPengirim);
-            var now = new Date();
-            var waktuStr = now.getDate() + ' ' + namaBulanPanjang[now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-
-            setTimeout(function() {
-                var targetRepliesRef = window.dbRef(window.database, dbPathReplies);
-                var autoReplyRef = window.dbPush(targetRepliesRef);
-
-                window.dbSet(autoReplyRef, {
-                    nama: '@admin',
-                    isAdmin: true,
-                    pesan: teksBalasanAI,
-                    likes: 0,
-                    dislikes: 0,
-                    waktu: waktuStr,
-                    timestamp: Date.now()
-                }).then(function() {
-                    kirimDataKeTelegram({
-                        jenis: 'Balasan Otomatis AI (@admin)',
-                        nama: '@admin',
-                        membalasKe: namaPengirim,
-                        pesan: teksBalasanAI,
-                        waktu: waktuStr
-                    });
-                }).catch(function(err) {
-                    console.warn('Gagal menyimpan balasan AI:', err);
-                });
-            }, 600);
-        }
-
-        // =====================================================================
-        // FITUR SUKA & TIDAK SUKA (UNTUK ULASAN UTAMA MAUPUN BALASAN)
-        // =====================================================================
-        function getReactionStorageKey(dbItemPath) {
-            return 'sppg_react_' + dbItemPath.replace(/[^a-zA-Z0-9_-]/g, '_');
-        }
-
-        function getUserReaction(dbItemPath) {
+        if (token) {
             try {
-                return localStorage.getItem(getReactionStorageKey(dbItemPath)) || '';
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function setUserReaction(dbItemPath, val) {
-            try {
-                if (val) {
-                    localStorage.setItem(getReactionStorageKey(dbItemPath), val);
-                } else {
-                    localStorage.removeItem(getReactionStorageKey(dbItemPath));
-                }
-            } catch (e) {}
-        }
-
-        function toggleReaksiItem(dbItemPath, tipe) {
-            if (!dbItemPath || !window.database || !window.dbRef || !window.dbRunTransaction) return;
-
-            var reaksiSebelumnya = getUserReaction(dbItemPath);
-            var reaksiBaru = (reaksiSebelumnya === tipe) ? '' : tipe;
-
-            var deltaLike = 0;
-            var deltaDislike = 0;
-
-            if (reaksiSebelumnya === 'like') deltaLike -= 1;
-            if (reaksiSebelumnya === 'dislike') deltaDislike -= 1;
-            if (reaksiBaru === 'like') deltaLike += 1;
-            if (reaksiBaru === 'dislike') deltaDislike += 1;
-
-            setUserReaction(dbItemPath, reaksiBaru);
-
-            if (deltaLike !== 0) {
-                var likesRef = window.dbRef(window.database, dbItemPath + '/likes');
-                window.dbRunTransaction(likesRef, function(curr) {
-                    var next = (Number(curr) || 0) + deltaLike;
-                    return next < 0 ? 0 : next;
-                }).catch(function() {});
-            }
-
-            if (deltaDislike !== 0) {
-                var dislikesRef = window.dbRef(window.database, dbItemPath + '/dislikes');
-                window.dbRunTransaction(dislikesRef, function(curr) {
-                    var next = (Number(curr) || 0) + deltaDislike;
-                    return next < 0 ? 0 : next;
-                }).catch(function() {});
-            }
-        }
-
-        // =====================================================================
-        // PENGELOLAAN FILE (FOTO, VIDEO, DOKUMEN) & VOICE NOTE
-        // =====================================================================
-        function deteksiJenisFile(file) {
-            var mime = (file && file.type) ? file.type.toLowerCase() : '';
-            var name = (file && file.name) ? file.name.toLowerCase() : '';
-            if (mime.indexOf('image/') === 0 || /\.(jpg|jpeg|png|gif|webp|bmp)$/.test(name)) return 'image';
-            if (mime.indexOf('video/') === 0 || /\.(mp4|webm|mov|avi|mkv|3gp)$/.test(name)) return 'video';
-            if (mime.indexOf('audio/') === 0 || /\.(mp3|wav|ogg|m4a|aac|opus)$/.test(name)) return 'audio';
-            return 'document';
-        }
-
-        function siapkanObjekMediaDariFile(file, callback) {
-            var kind = deteksiJenisFile(file);
-            var maxUploadBytes = isLowSpec ? 12 * 1024 * 1024 : 25 * 1024 * 1024;
-            if (file.size > maxUploadBytes) {
-                alert('Ukuran file maksimal ' + (isLowSpec ? '12MB' : '25MB') + ' agar tetap lancar dikirim.');
-                callback(null);
-                return;
-            }
-
-            var reader = new FileReader();
-            reader.onload = function(e) {
-                var rawResult = e.target.result || '';
-
-                if (kind === 'image') {
-                    var img = new Image();
-                    img.onload = function() {
-                        try {
-                            var maxDim = isLowSpec ? 560 : 800;
-                            var w = img.width;
-                            var h = img.height;
-                            if (w > h && w > maxDim) {
-                                h = Math.round((h * maxDim) / w);
-                                w = maxDim;
-                            } else if (h > maxDim) {
-                                w = Math.round((w * maxDim) / h);
-                                h = maxDim;
-                            }
-                            var canvas = document.createElement('canvas');
-                            canvas.width = w;
-                            canvas.height = h;
-                            var ctx = canvas.getContext('2d');
-                            ctx.drawImage(img, 0, 0, w, h);
-                            var compressedUrl = canvas.toDataURL('image/jpeg', isLowSpec ? 0.55 : 0.68);
-                            canvas.width = 1;
-                            canvas.height = 1;
-
-                            callback({
-                                file: file,
-                                dataUrl: compressedUrl.length <= 1400000 ? compressedUrl : '',
-                                name: file.name,
-                                mime: file.type || 'image/jpeg',
-                                kind: 'image'
-                            });
-                        } catch (err) {
-                            callback({
-                                file: file,
-                                dataUrl: rawResult.length <= 1400000 ? rawResult : '',
-                                name: file.name,
-                                mime: file.type || 'image/jpeg',
-                                kind: 'image'
-                            });
-                        }
-                    };
-                    img.onerror = function() {
-                        callback({
-                            file: file,
-                            dataUrl: '',
-                            name: file.name,
-                            mime: file.type || 'application/octet-stream',
-                            kind: 'document'
-                        });
-                    };
-                    img.src = rawResult;
-                } else {
-                    // Simpan dataUrl ke Firebase jika ukuran <= 1.2MB agar langsung dapat diputar/diunduh di web,
-                    // dan tetap kirim file ukuran penuh ke Telegram!
-                    var safeDbUrl = (rawResult && rawResult.length <= 1250000) ? rawResult : '';
-                    callback({
-                        file: file,
-                        dataUrl: safeDbUrl,
-                        name: file.name,
-                        mime: file.type || 'application/octet-stream',
-                        kind: kind
-                    });
-                }
-            };
-            reader.onerror = function() {
-                alert('Gagal membaca file yang dipilih.');
-                callback(null);
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function prosesPilihMediaUtama(event) {
-            var file = event.target && event.target.files && event.target.files[0];
-            if (!file) {
-                hapusMediaUtama();
-                return;
-            }
-            siapkanObjekMediaDariFile(file, function(hasil) {
-                if (!hasil) {
-                    hapusMediaUtama();
-                    return;
-                }
-                mediaUtamaState = hasil;
-                tampilkanPreviewMediaUtama();
-            });
-        }
-
-        function tampilkanPreviewMediaUtama() {
-            var wrap = document.getElementById('photoPreviewWrap');
-            var img = document.getElementById('photoPreviewImg');
-            var badge = document.getElementById('filePreviewBadge');
-            if (!wrap) return;
-
-            if (!mediaUtamaState.file) {
-                wrap.style.display = 'none';
-                return;
-            }
-
-            wrap.style.display = 'flex';
-            if (mediaUtamaState.kind === 'image' && mediaUtamaState.dataUrl) {
-                img.src = mediaUtamaState.dataUrl;
-                img.style.display = 'block';
-                badge.style.display = 'none';
-            } else {
-                img.style.display = 'none';
-                var ikon = mediaUtamaState.kind === 'video' ? '🎬' : (mediaUtamaState.kind === 'audio' ? '🎤' : '📎');
-                badge.textContent = ikon + ' ' + mediaUtamaState.name;
-                badge.style.display = 'inline-block';
-            }
-        }
-
-        function hapusMediaUtama() {
-            mediaUtamaState = { file: null, dataUrl: "", name: "", mime: "", kind: "" };
-            var input = document.getElementById('inputFotoUlasan');
-            var wrap = document.getElementById('photoPreviewWrap');
-            var img = document.getElementById('photoPreviewImg');
-            var badge = document.getElementById('filePreviewBadge');
-            if (input) input.value = '';
-            if (img) { img.src = ''; img.style.display = 'none'; }
-            if (badge) { badge.textContent = ''; badge.style.display = 'none'; }
-            if (wrap) wrap.style.display = 'none';
-        }
-
-        function prosesPilihMediaBalasan(event, safeKey) {
-            var file = event.target && event.target.files && event.target.files[0];
-            if (!file) {
-                hapusMediaBalasan(safeKey);
-                return;
-            }
-            siapkanObjekMediaDariFile(file, function(hasil) {
-                if (!hasil) {
-                    hapusMediaBalasan(safeKey);
-                    return;
-                }
-                mediaBalasanMap[safeKey] = hasil;
-                var infoEl = document.getElementById('replyFileInfo_' + safeKey);
-                if (infoEl) {
-                    var ikon = hasil.kind === 'image' ? '🖼️' : (hasil.kind === 'video' ? '🎬' : (hasil.kind === 'audio' ? '🎤' : '📎'));
-                    infoEl.innerHTML = '<span>' + ikon + ' ' + escapeHtml(hasil.name) + '</span> <button type="button" class="btn-remove-photo" onclick="hapusMediaBalasan(\'' + safeKey + '\')">Hapus</button>';
-                    infoEl.style.display = 'flex';
-                }
-            });
-        }
-
-        function hapusMediaBalasan(safeKey) {
-            delete mediaBalasanMap[safeKey];
-            var fileInput = document.getElementById('replyFile_' + safeKey);
-            var infoEl = document.getElementById('replyFileInfo_' + safeKey);
-            if (fileInput) fileInput.value = '';
-            if (infoEl) {
-                infoEl.innerHTML = '';
-                infoEl.style.display = 'none';
-            }
-        }
-
-        function toggleRekamVoice(targetKey) {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-                alert('Perangkat atau browser Anda belum mendukung perekaman suara langsung. Anda tetap dapat melampirkan file rekaman suara melalui tombol pilih file.');
-                return;
-            }
-
-            // Jika sedang merekam untuk target ini, hentikan dan simpan
-            if (activeRecorder && activeRecorder.state === 'recording') {
-                var targetLama = activeRecordTarget;
-                activeRecorder.stop();
-                if (targetLama === targetKey) {
-                    return;
-                }
-            }
-
-            navigator.mediaDevices.getUserMedia({ audio: true })
-                .then(function(stream) {
-                    activeRecordStream = stream;
-                    activeRecordTarget = targetKey;
-                    activeRecordChunks = [];
-
-                    var mimeType = '';
-                    if (MediaRecorder.isTypeSupported('audio/ogg;codecs=opus')) {
-                        mimeType = 'audio/ogg;codecs=opus';
-                    } else if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-                        mimeType = 'audio/webm;codecs=opus';
-                    } else if (MediaRecorder.isTypeSupported('audio/webm')) {
-                        mimeType = 'audio/webm';
+                const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(JSON_MENU_FILE)}`;
+                const ghRes = await fetch(apiUrl, {
+                    headers: {
+                        'Authorization': `token ${token}`,
+                        'Accept': 'application/vnd.github.v3+json'
                     }
-
-                    var recorder = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
-                    activeRecorder = recorder;
-
-                    var btnEl = (targetKey === 'utama')
-                        ? document.getElementById('btnVoiceUtama')
-                        : document.getElementById('btnVoiceReply_' + targetKey);
-
-                    if (btnEl) {
-                        btnEl.classList.add('recording');
-                        btnEl.textContent = '⏹️ Stop Rekam';
-                    }
-
-                    recorder.ondataavailable = function(e) {
-                        if (e.data && e.data.size > 0) {
-                            activeRecordChunks.push(e.data);
-                        }
-                    };
-
-                    recorder.onstop = function() {
-                        if (btnEl) {
-                            btnEl.classList.remove('recording');
-                            btnEl.textContent = (targetKey === 'utama') ? '🎤 Pesan Suara' : '🎤 Pesan Suara';
-                        }
-
-                        if (activeRecordStream) {
-                            activeRecordStream.getTracks().forEach(function(t) { t.stop(); });
-                            activeRecordStream = null;
-                        }
-
-                        var finalMime = recorder.mimeType || 'audio/ogg';
-                        var ext = finalMime.indexOf('ogg') !== -1 ? 'ogg' : 'webm';
-                        var blob = new Blob(activeRecordChunks, { type: finalMime });
-                        var fileName = 'voice_note_' + Date.now() + '.' + ext;
-                        var audioFile = new File([blob], fileName, { type: finalMime });
-
-                        siapkanObjekMediaDariFile(audioFile, function(hasil) {
-                            if (!hasil) return;
-                            hasil.kind = 'audio';
-                            if (targetKey === 'utama') {
-                                mediaUtamaState = hasil;
-                                tampilkanPreviewMediaUtama();
-                            } else {
-                                mediaBalasanMap[targetKey] = hasil;
-                                var infoEl = document.getElementById('replyFileInfo_' + targetKey);
-                                if (infoEl) {
-                                    infoEl.innerHTML = '<span>🎤 Pesan Suara Siap (' + escapeHtml(fileName) + ')</span> <button type="button" class="btn-remove-photo" onclick="hapusMediaBalasan(\'' + targetKey + '\')">Hapus</button>';
-                                    infoEl.style.display = 'flex';
-                                }
-                            }
-                        });
-
-                        activeRecorder = null;
-                        activeRecordTarget = null;
-                    };
-
-                    recorder.start();
-                })
-                .catch(function() {
-                    alert('Izin mikrofon ditolak atau tidak tersedia pada perangkat ini.');
                 });
+                if (ghRes.ok) {
+                    const fileData = await ghRes.json();
+                    const decodedStr = decodeURIComponent(escape(atob(fileData.content)));
+                    menuJsonDataCache = JSON.parse(decodedStr);
+                    return menuJsonDataCache;
+                }
+            } catch (err) {}
         }
 
-        // =====================================================================
-        // FORM BALAS BERTINGKAT (BISA SALING MEMBALAS PADA SEMUA LEVEL)
-        // =====================================================================
-        function toggleFormBalas(safeKey) {
-            if (!safeKey) return;
-            var box = document.getElementById('replyFormBox_' + safeKey);
-            if (!box) return;
+        return menuJsonDataCache;
+    }
 
-            var isOpen = box.classList.contains('open');
-            if (isOpen) {
-                box.classList.remove('open');
-                delete openReplyFormIds[safeKey];
-            } else {
-                box.classList.add('open');
-                openReplyFormIds[safeKey] = true;
-
-                var namaUtama = document.getElementById('inputNama');
-                var namaBalas = document.getElementById('replyNama_' + safeKey);
-                if (namaUtama && namaBalas && !namaBalas.value && namaUtama.value.trim()) {
-                    namaBalas.value = namaUtama.value.trim();
-                }
-
-                if (typeof jedaAutoScrollSementara === 'function') {
-                    jedaAutoScrollSementara();
-                }
-            }
+    function openLoginModal() {
+        if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+            toggleAdminMode(true);
+            return;
         }
+        document.getElementById('loginModal').classList.remove('hidden');
+    }
 
-        function kirimBalasanBertingkat(event, dbRepliesPath, safeKey, namaTujuanBalas) {
-            event.preventDefault();
-            if (!dbRepliesPath || !targetNamaFileAktif) return;
+    function closeLoginModal() {
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('loginStatus').innerText = '';
+    }
 
-            var namaInput = document.getElementById('replyNama_' + safeKey);
-            var pesanInput = document.getElementById('replyPesan_' + safeKey);
-            var btnKirim = document.getElementById('btnReplySend_' + safeKey);
+    function processLogin() {
+        const u = document.getElementById('adminUser').value.trim();
+        const p = document.getElementById('adminPass').value.trim();
+        const statusEl = document.getElementById('loginStatus');
 
-            if (!namaInput || !pesanInput) return;
+        if (u === ADMIN_USER && p === ADMIN_PASS) {
+            localStorage.setItem('isAdminLoggedIn', 'true');
+            closeLoginModal();
+            toggleAdminMode(true);
+        } else {
+            statusEl.innerText = 'Username atau sandi yang Anda masukkan salah!';
+        }
+    }
 
-            var nama = namaInput.value.trim();
-            var pesan = pesanInput.value.trim();
-            var mediaTerpilih = mediaBalasanMap[safeKey] || null;
+    function logoutAdmin() {
+        localStorage.removeItem('isAdminLoggedIn');
+        toggleAdminMode(false);
+    }
 
-            if (!nama || (!pesan && !mediaTerpilih)) return;
+    function toggleAdminMode(isActive) {
+        const adminPanel = document.getElementById('adminPanel');
+        const lockIcon = document.getElementById('lockIcon');
+        const adminBtnText = document.getElementById('adminBtnText');
 
-            if (!window.database || !window.dbRef || !window.dbPush || !window.dbSet) {
-                alert("Koneksi database belum siap. Mohon tunggu sebentar.");
-                return;
-            }
+        if (isActive) {
+            adminPanel.classList.remove('hidden');
+            lockIcon.className = "fa-solid fa-shield-halved";
+            adminBtnText.innerText = "Mode Administrator Aktif";
+            loadGitHubFileList();
+            document.getElementById('filePathCode').value = JSON_MENU_FILE;
+            loadExistingCode();
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        } else {
+            adminPanel.classList.add('hidden');
+            lockIcon.className = "fa-solid fa-lock";
+            adminBtnText.innerText = "Panel Admin";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
 
-            if (btnKirim) {
-                btnKirim.disabled = true;
-                btnKirim.textContent = 'Mengirim...';
-            }
+    window.onload = function() {
+        checkTokenAndBoot();
+    };
 
-            var now = new Date();
-            var waktuStr = now.getDate() + ' ' + namaBulanPanjang[now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    function displayLiveDate() {
+        const liveDateText = document.getElementById('liveDateText');
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const now = new Date();
+        const formattedDate = now.toLocaleDateString('id-ID', options);
+        liveDateText.innerHTML = `<i class="fa-solid fa-calendar-days"></i> ${formattedDate}`;
+    }
 
-            var repliesRef = window.dbRef(window.database, dbRepliesPath);
-            var newReplyRef = window.dbPush(repliesRef);
-            var newReplyKey = newReplyRef.key;
+    function getTodayDateKey() {
+        const now = new Date();
+        const monthsShort = ["jan", "feb", "mar", "apr", "mei", "jun", "jul", "agu", "sep", "okt", "nov", "des"];
+        return `${monthsShort[now.getMonth()]}${now.getDate()}`;
+    }
 
-            var payloadBalasan = {
-                nama: nama,
-                replyTo: namaTujuanBalas || '',
-                pesan: pesan || (mediaTerpilih ? '[Mengirim lampiran: ' + mediaTerpilih.name + ']' : ''),
-                mediaDataUrl: (mediaTerpilih && mediaTerpilih.dataUrl) ? mediaTerpilih.dataUrl : null,
-                mediaKind: (mediaTerpilih && mediaTerpilih.kind) ? mediaTerpilih.kind : null,
-                mediaName: (mediaTerpilih && mediaTerpilih.name) ? mediaTerpilih.name : null,
-                likes: 0,
-                dislikes: 0,
-                waktu: waktuStr,
-                timestamp: Date.now()
-            };
+    async function loadGitHubFoldersForUpload() {
+        const token = getGitHubToken();
+        const selectEl = document.getElementById('targetFolderSelect');
+        selectEl.innerHTML = '<option value="">Membaca folder dari Sistem...</option>';
 
-            window.dbSet(newReplyRef, payloadBalasan)
-            .then(function() {
-                // Kirim ke Telegram (teks + foto/video/voice note/dokumen)
-                kirimDataKeTelegram({
-                    jenis: 'Balasan Komentar',
-                    nama: nama,
-                    membalasKe: namaTujuanBalas || '-',
-                    pesan: payloadBalasan.pesan,
-                    waktu: waktuStr,
-                    media: mediaTerpilih
-                });
+        const now = new Date();
+        const monthNames = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+        const currentMonthName = monthNames[now.getMonth()];
+        const currentYear = now.getFullYear();
+        const targetValidFolder = `${currentMonthName} ${currentYear}`.toLowerCase();
 
-                // AI otomatis membalas tepat di bawah balasan ini agar bisa saling membalas
-                if (newReplyKey) {
-                    kirimBalasanOtomatisAI(dbRepliesPath + '/' + newReplyKey + '/replies', nama, payloadBalasan.pesan);
-                }
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
 
-                pesanInput.value = '';
-                hapusMediaBalasan(safeKey);
-                delete openReplyFormIds[safeKey];
-                var box = document.getElementById('replyFormBox_' + safeKey);
-                if (box) box.classList.remove('open');
-                if (btnKirim) {
-                    btnKirim.disabled = false;
-                    btnKirim.textContent = 'Kirim Balasan';
-                }
-            })
-            .catch(function(error) {
-                console.error("Gagal mengirim balasan:", error);
-                alert("Gagal mengirim balasan. Periksa koneksi atau rules database Anda.");
-                if (btnKirim) {
-                    btnKirim.disabled = false;
-                    btnKirim.textContent = 'Kirim Balasan';
+        try {
+            const response = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
                 }
             });
-        }
 
-        function pilihRatingBintang(nilai) {
-            ratingTerpilih = Number(nilai) || 5;
-            var btns = document.querySelectorAll('#starRatingInput .star-btn');
-            for (var i = 0; i < btns.length; i++) {
-                var val = Number(btns[i].getAttribute('data-val'));
-                if (val <= ratingTerpilih) {
-                    btns[i].classList.add('active');
-                } else {
-                    btns[i].classList.remove('active');
-                }
-            }
-            var labelEl = document.getElementById('ratingLabelText');
-            if (labelEl) {
-                labelEl.textContent = ratingTerpilih + ' / 5 Bintang';
-            }
-        }
+            if (response.ok) {
+                const data = await response.json();
+                const allFolders = [...new Set(data.tree.filter(item => item.type === 'tree').map(item => item.path))];
+                const validFolders = allFolders.filter(folder => folder.toLowerCase() === targetValidFolder);
 
-        function formatBintangTeks(rataRata) {
-            var penuh = Math.round(rataRata);
-            if (penuh < 0) penuh = 0;
-            if (penuh > 5) penuh = 5;
-            var hasil = '';
-            for (var i = 1; i <= 5; i++) {
-                hasil += (i <= penuh) ? '★' : '☆';
-            }
-            return hasil;
-        }
-
-        function updateRingkasanRatingMenu(listReviews) {
-            var avgStarsEl = document.getElementById('avgStarsDisplay');
-            var avgTextEl = document.getElementById('avgRatingText');
-            if (!avgStarsEl || !avgTextEl) return;
-
-            var totalRating = 0;
-            var jumlahRating = 0;
-
-            for (var i = 0; i < listReviews.length; i++) {
-                var r = Number(listReviews[i].rating);
-                if (!isNaN(r) && r >= 1 && r <= 5) {
-                    totalRating += r;
-                    jumlahRating++;
-                }
-            }
-
-            if (jumlahRating === 0) {
-                avgStarsEl.textContent = '☆☆☆☆☆';
-                avgTextEl.textContent = '0.0 (0 rating)';
-                return;
-            }
-
-            var rata = totalRating / jumlahRating;
-            avgStarsEl.textContent = formatBintangTeks(rata);
-            avgTextEl.textContent = rata.toFixed(1) + ' (' + jumlahRating + ' rating)';
-        }
-
-        function muatDatabaseJson() {
-            fetch('menu.json', { cache: isLowSpec ? 'force-cache' : 'default' })
-                .then(function(response) {
-                    if (!response.ok) {
-                        throw new Error('Gagal memuat file menu.json');
-                    }
-                    return response.json();
-                })
-                .then(function(data) {
-                    databaseMenu = data || {};
-                    var now = new Date();
-                    setTanggalKeInput(now);
-                    prosesTampilkanMenuDariDate(now);
-                    muatStatistikPengunjungPerTanggal(now);
-                })
-                .catch(function(error) {
-                    console.error('Error:', error);
-                    document.getElementById('containerDescItems').innerHTML = '<div class="empty-desc">Gagal memuat file database JSON. Pastikan file menu.json ada di satu folder.</div>';
-                    var nowFallback = new Date();
-                    setTanggalKeInput(nowFallback);
-                    prosesTampilkanMenuDariDate(nowFallback);
-                    muatStatistikPengunjungPerTanggal(nowFallback);
-                });
-        }
-
-        function setTanggalKeInput(dateObj) {
-            var yyyy = dateObj.getFullYear();
-            var mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            var dd = String(dateObj.getDate()).padStart(2, '0');
-            document.getElementById('pilihTanggal').value = yyyy + '-' + mm + '-' + dd;
-        }
-
-        function gantiMenuBerdasarkanPilihan(valString) {
-            if (!valString) return;
-            var parts = valString.split('-');
-            var selectedDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-            mencobaPng = false;
-            openReplyFormIds = {};
-            prosesTampilkanMenuDariDate(selectedDate);
-            muatStatistikPengunjungPerTanggal(selectedDate);
-        }
-
-        function resetKeHariIni() {
-            var now = new Date();
-            setTanggalKeInput(now);
-            mencobaPng = false;
-            openReplyFormIds = {};
-            prosesTampilkanMenuDariDate(now);
-            muatStatistikPengunjungPerTanggal(now);
-        }
-
-        function prosesTampilkanMenuDariDate(dateObj) {
-            var tgl = dateObj.getDate();
-            var blnIndex = dateObj.getMonth();
-            var blnSingkat = listBulanSingkat[blnIndex];
-            var tahun = dateObj.getFullYear();
-            var namaBulanTeks = namaBulanPanjang[blnIndex];
-            
-            targetNamaFileAktif = blnSingkat + tgl + ".jpg";
-            var namaFolderPerBulan = namaBulanTeks + " " + tahun; 
-            pathFileLengkap = namaFolderPerBulan + "/" + targetNamaFileAktif;
-            tanggalTeksAktif = tgl + " " + namaBulanTeks + " " + tahun;
-
-            var imgEl = document.getElementById('menuImage');
-            var dateTextEl = document.getElementById('menuDateText');
-            var todayBadgeContainer = document.getElementById('todayBadgeContainer');
-
-            imgEl.src = pathFileLengkap;
-            dateTextEl.textContent = tanggalTeksAktif;
-
-            var now = new Date();
-            var isToday = dateObj.getDate() === now.getDate() && 
-                            dateObj.getMonth() === now.getMonth() && 
-                            dateObj.getFullYear() === now.getFullYear();
-
-            if (isToday) {
-                todayBadgeContainer.innerHTML = '<div class="today-indicator" title="Menu Hari Ini">Hari Ini</div>';
-            } else {
-                todayBadgeContainer.innerHTML = '<div class="today-indicator" onclick="resetKeHariIni()" title="Kembali ke hari ini">Kembali ke Hari Ini</div>';
-            }
-
-            muatKontenInformasiMenu(blnSingkat, tgl);
-            muatUlasanPublikRealtime();
-        }
-
-        function muatKontenInformasiMenu(bln, tgl) {
-            var containerDescItems = document.getElementById('containerDescItems');
-            var containerNutrition = document.getElementById('containerNutrition');
-            var containerBenefits = document.getElementById('containerBenefits');
-
-            var kunciMenu = bln + tgl;
-            var dataMenu = databaseMenu[kunciMenu];
-            menuAktifSekarang = dataMenu || null;
-
-            if (!dataMenu) {
-                containerDescItems.innerHTML = '<div class="empty-desc">Belum ada keterangan Upload dulu menu hari ini</div>';
-                containerNutrition.innerHTML = '<div class="empty-desc">Belum ada data analisis kandungan gizi.</div>';
-                containerBenefits.innerHTML = '<div class="empty-desc">Belum ada catatan manfaat kesehatan.</div>';
-                return;
-            }
-
-            var itemsHtml = '';
-            if (Array.isArray(dataMenu.items)) {
-                for (var i = 0; i < dataMenu.items.length; i++) {
-                    itemsHtml += '<li>' + escapeHtml(String(dataMenu.items[i])) + '</li>';
-                }
-            }
-            containerDescItems.innerHTML = '<ul class="menu-items-list">' + itemsHtml + '</ul>';
-
-            var besar = (dataMenu.nutrition && dataMenu.nutrition.besar) || {};
-            var kecil = (dataMenu.nutrition && dataMenu.nutrition.kecil) || {};
-
-            containerNutrition.innerHTML =
-                '<div class="nutrition-grid">' +
-                    '<div class="nutrition-box">' +
-                        '<h4>Porsi Besar</h4>' +
-                        '<div class="nutrition-item">Energi: <span>' + escapeHtml(String(besar.energi || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Protein: <span>' + escapeHtml(String(besar.protein || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Lemak: <span>' + escapeHtml(String(besar.lemak || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Karbohidrat: <span>' + escapeHtml(String(besar.karbo || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Serat: <span>' + escapeHtml(String(besar.serat || '-')) + '</span></div>' +
-                    '</div>' +
-                    '<div class="nutrition-box">' +
-                        '<h4>Porsi Kecil</h4>' +
-                        '<div class="nutrition-item">Energi: <span>' + escapeHtml(String(kecil.energi || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Protein: <span>' + escapeHtml(String(kecil.protein || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Lemak: <span>' + escapeHtml(String(kecil.lemak || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Karbohidrat: <span>' + escapeHtml(String(kecil.karbo || '-')) + '</span></div>' +
-                        '<div class="nutrition-item">Serat: <span>' + escapeHtml(String(kecil.serat || '-')) + '</span></div>' +
-                    '</div>' +
-                '</div>';
-
-            var benefitsHtml = '';
-            if (Array.isArray(dataMenu.benefits)) {
-                for (var b = 0; b < dataMenu.benefits.length; b++) {
-                    benefitsHtml += '<li>' + escapeHtml(String(dataMenu.benefits[b])) + '</li>';
-                }
-            }
-            containerBenefits.innerHTML = '<ul class="menu-benefits-list">' + benefitsHtml + '</ul>';
-        }
-
-        function handleImageError(img) {
-            if (!mencobaPng) {
-                mencobaPng = true;
-                img.src = pathFileLengkap.replace('.jpg', '.png');
-            } else {
-                img.onerror = null;
-                img.src = 'https://via.placeholder.com/700x450/0b3c7b/ffffff?text=Foto+Menu+' + encodeURIComponent(targetNamaFileAktif.toUpperCase()) + '+Belum+Tersedia';
-            }
-        }
-
-        // =====================================================================
-        // RENDER MEDIA & DAFTAR BALASAN REKURSIF (SALING MEMBALAS)
-        // =====================================================================
-        function renderMediaLampiranHtml(item) {
-            var dataUrl = item.mediaDataUrl || item.fotoBase64 || item.foto || item.photo || '';
-            var kind = item.mediaKind || '';
-            var fileName = item.mediaName || 'Lampiran File';
-
-            if (!kind && dataUrl) {
-                if (dataUrl.indexOf('data:image/') === 0) kind = 'image';
-                else if (dataUrl.indexOf('data:video/') === 0) kind = 'video';
-                else if (dataUrl.indexOf('data:audio/') === 0) kind = 'audio';
-                else kind = 'document';
-            }
-
-            if (dataUrl) {
-                if (kind === 'image') {
-                    return '<img class="review-photo" src="' + escapeHtml(dataUrl) + '" alt="Lampiran foto dari ' + escapeHtml(item.nama || 'Pengguna') + '" loading="lazy" decoding="async" onclick="bukaFotoTabBaru(this.src)">';
-                }
-                if (kind === 'video') {
-                    return '<video class="review-video" controls preload="metadata" src="' + escapeHtml(dataUrl) + '"></video>';
-                }
-                if (kind === 'audio') {
-                    return '<audio class="review-audio" controls preload="metadata" src="' + escapeHtml(dataUrl) + '"></audio>';
-                }
-                return '<a class="review-doc-link" href="' + escapeHtml(dataUrl) + '" download="' + escapeHtml(fileName) + '">📄 Unduh Dokumen: ' + escapeHtml(fileName) + '</a>';
-            }
-
-            if (item.mediaName) {
-                return '<div class="review-doc-link">📎 Lampiran terkirim ke Telegram: ' + escapeHtml(item.mediaName) + '</div>';
-            }
-
-            return '';
-        }
-
-        function buatSafeKeyDariPath(pathStr) {
-            return pathStr.replace(/[^a-zA-Z0-9_-]/g, '_');
-        }
-
-        function hitungTotalBalasanRekursif(repliesObj) {
-            if (!repliesObj || typeof repliesObj !== 'object') return 0;
-            var keys = Object.keys(repliesObj);
-            var total = keys.length;
-            for (var i = 0; i < keys.length; i++) {
-                var child = repliesObj[keys[i]];
-                if (child && child.replies) {
-                    total += hitungTotalBalasanRekursif(child.replies);
-                }
-            }
-            return total;
-        }
-
-        function renderFormBalasHtml(dbRepliesPath, safeKey, namaTujuan, draftMap) {
-            var isOpen = Boolean(openReplyFormIds[safeKey]);
-            var draft = draftMap[safeKey] || { nama: '', pesan: '' };
-            var mediaAktif = mediaBalasanMap[safeKey];
-            var previewText = '';
-            if (mediaAktif && mediaAktif.file) {
-                previewText = '<span>📎 ' + escapeHtml(mediaAktif.name) + '</span> <button type="button" class="btn-remove-photo" onclick="hapusMediaBalasan(\'' + safeKey + '\')">Hapus</button>';
-            }
-
-            return (
-                '<form class="reply-form-box' + (isOpen ? ' open' : '') + '" id="replyFormBox_' + safeKey + '" onsubmit="kirimBalasanBertingkat(event, \'' + dbRepliesPath + '\', \'' + safeKey + '\', \'' + escapeHtml(namaTujuan).replace(/'/g, "\\'") + '\')">' +
-                    '<input type="text" id="replyNama_' + safeKey + '" placeholder="Nama Anda..." value="' + escapeHtml(draft.nama) + '" required>' +
-                    '<textarea id="replyPesan_' + safeKey + '" rows="2" placeholder="Balas ' + escapeHtml(namaTujuan) + '..." required>' + escapeHtml(draft.pesan) + '</textarea>' +
-                    '<div class="reply-media-box">' +
-                        '<div class="reply-media-row">' +
-                            '<input type="file" id="replyFile_' + safeKey + '" accept="*/*" onchange="prosesPilihMediaBalasan(event, \'' + safeKey + '\')">' +
-                            '<button type="button" class="btn-voice-rec" id="btnVoiceReply_' + safeKey + '" onclick="toggleRekamVoice(\'' + safeKey + '\')">🎤 Pesan Suara</button>' +
-                        '</div>' +
-                        '<div id="replyFileInfo_' + safeKey + '" class="photo-preview-wrap" style="' + (previewText ? 'display:flex;' : 'display:none;') + '">' + previewText + '</div>' +
-                    '</div>' +
-                    '<div class="reply-form-actions">' +
-                        '<button type="button" class="btn-reply-cancel" onclick="toggleFormBalas(\'' + safeKey + '\')">Batal</button>' +
-                        '<button type="submit" class="btn-reply-send" id="btnReplySend_' + safeKey + '">Kirim Balasan</button>' +
-                    '</div>' +
-                '</form>'
-            );
-        }
-
-        function renderNestedRepliesHtml(repliesObj, parentRepliesPath, draftMap, depth) {
-            if (!repliesObj || typeof repliesObj !== 'object') return '';
-            var keys = Object.keys(repliesObj);
-            if (keys.length === 0) return '';
-
-            var html = '<div class="replies-container">';
-            for (var i = 0; i < keys.length; i++) {
-                var rKey = keys[i];
-                var rep = repliesObj[rKey] || {};
-                var currentItemPath = parentRepliesPath + '/' + rKey;
-                var childRepliesPath = currentItemPath + '/replies';
-                var safeKey = buatSafeKeyDariPath(currentItemPath);
-
-                var namaPenampil = rep.nama || 'Pengguna';
-                var isAdmin = Boolean(rep.isAdmin) || namaPenampil.toLowerCase() === '@admin';
-                var badgeHtml = isAdmin ? '<span class="admin-badge">Admin AI</span>' : '';
-                var tujuanTag = rep.replyTo ? ' <span style="font-weight:400;color:#64748b;">→ ' + escapeHtml(rep.replyTo) + '</span>' : '';
-
-                var likes = Number(rep.likes) || 0;
-                var dislikes = Number(rep.dislikes) || 0;
-                var userReact = getUserReaction(currentItemPath);
-                var jumlahSubBalasan = hitungTotalBalasanRekursif(rep.replies);
-
-                var teksLike = likes > 0 ? '👍 Suka (' + likes + ')' : '👍 Suka';
-                var teksDislike = dislikes > 0 ? '👎 Tidak Suka (' + dislikes + ')' : '👎 Tidak Suka';
-                var teksBalas = jumlahSubBalasan > 0 ? '💬 Balas (' + jumlahSubBalasan + ')' : '💬 Balas';
-
-                html +=
-                    '<div class="reply-item' + (isAdmin ? ' admin-reply' : '') + '">' +
-                        '<div class="reply-header">' +
-                            '<span>↳ ' + escapeHtml(namaPenampil) + badgeHtml + tujuanTag + '</span>' +
-                            '<span class="reply-time">' + escapeHtml(rep.waktu || '') + '</span>' +
-                        '</div>' +
-                        '<div class="reply-text">' + escapeHtml(rep.pesan || '') + '</div>' +
-                        renderMediaLampiranHtml(rep) +
-                        '<div class="review-actions">' +
-                            '<button type="button" class="btn-review-action' + (userReact === 'like' ? ' liked' : '') + '" onclick="toggleReaksiItem(\'' + currentItemPath + '\', \'like\')">' + teksLike + '</button>' +
-                            '<button type="button" class="btn-review-action' + (userReact === 'dislike' ? ' disliked' : '') + '" onclick="toggleReaksiItem(\'' + currentItemPath + '\', \'dislike\')">' + teksDislike + '</button>' +
-                            '<button type="button" class="btn-review-action" onclick="toggleFormBalas(\'' + safeKey + '\')">' + teksBalas + '</button>' +
-                        '</div>' +
-                        renderFormBalasHtml(childRepliesPath, safeKey, namaPenampil, draftMap) +
-                        renderNestedRepliesHtml(rep.replies, childRepliesPath, draftMap, (depth || 1) + 1) +
-                    '</div>';
-            }
-            html += '</div>';
-            return html;
-        }
-
-        function muatUlasanPublikRealtime() {
-            var container = document.getElementById('reviewsListContainer');
-            if (!targetNamaFileAktif) return;
-
-            if (typeof unsubscribeReviewsFn === 'function') {
-                try { unsubscribeReviewsFn(); } catch (e) {}
-                unsubscribeReviewsFn = null;
-            }
-
-            jalankanSaatFirebaseSiap(function() {
-                subcribeRealtimeDatabaseData(container);
-            });
-        }
-
-        function subcribeRealtimeDatabaseData(container) {
-            var nodeNama = getNodeUlasanAktif();
-            var reviewsRef = window.dbRef(window.database, nodeNama);
-
-            unsubscribeReviewsFn = window.dbOnValue(reviewsRef, function(snapshot) {
-                if (!snapshot.exists()) {
-                    updateRingkasanRatingMenu([]);
-                    container.innerHTML = '<div class="no-review">Belum ada ulasan untuk menu tanggal ini. Jadilah yang pertama memberikan masukan!</div>';
+                selectEl.innerHTML = '<option value="">-- Pilih Folder Bulan Ini --</option>';
+                
+                if (validFolders.length === 0) {
+                    selectEl.innerHTML = `<option value="">Folder "${targetValidFolder}" belum tersedia di Sistem</option>`;
                     return;
                 }
 
-                // Simpan sementara draf balasan yang sedang diketik agar tidak hilang saat update realtime
-                var draftBalasanSementara = {};
-                var openKeys = Object.keys(openReplyFormIds);
-                for (var k = 0; k < openKeys.length; k++) {
-                    var sKey = openKeys[k];
-                    var elNama = document.getElementById('replyNama_' + sKey);
-                    var elPesan = document.getElementById('replyPesan_' + sKey);
-                    if (elNama || elPesan) {
-                        draftBalasanSementara[sKey] = {
-                            nama: elNama ? elNama.value : '',
-                            pesan: elPesan ? elPesan.value : ''
-                        };
-                    }
-                }
-
-                var dataUlasan = snapshot.val();
-                var listArray = Object.keys(dataUlasan).map(function(key) {
-                    var item = dataUlasan[key] || {};
-                    item.id = key;
-                    return item;
-                }).reverse();
-
-                updateRingkasanRatingMenu(listArray);
-
-                var batasRender = isLowSpec ? Math.min(listArray.length, 25) : listArray.length;
-                var reviewsHtml = '';
-
-                for (var i = 0; i < batasRender; i++) {
-                    var rev = listArray[i];
-                    var revId = rev.id;
-                    var reviewPath = nodeNama + '/' + revId;
-                    var repliesPath = reviewPath + '/replies';
-                    var safeKey = buatSafeKeyDariPath(reviewPath);
-
-                    var nilaiRating = Number(rev.rating);
-                    var bintangHtml = '';
-                    if (!isNaN(nilaiRating) && nilaiRating >= 1 && nilaiRating <= 5) {
-                        bintangHtml = '<div class="review-stars" title="' + nilaiRating + ' dari 5 bintang">' + formatBintangTeks(nilaiRating) + ' (' + nilaiRating + '/5)</div>';
-                    }
-
-                    var jumlahSuka = Number(rev.likes) || 0;
-                    var jumlahTidakSuka = Number(rev.dislikes) || 0;
-                    var userReact = getUserReaction(reviewPath);
-                    var totalBalasan = hitungTotalBalasanRekursif(rev.replies);
-
-                    var teksLike = jumlahSuka > 0 ? '👍 Suka (' + jumlahSuka + ')' : '👍 Suka';
-                    var teksDislike = jumlahTidakSuka > 0 ? '👎 Tidak Suka (' + jumlahTidakSuka + ')' : '👎 Tidak Suka';
-                    var teksBalas = totalBalasan > 0 ? '💬 Balas (' + totalBalasan + ')' : '💬 Balas';
-
-                    reviewsHtml +=
-                        '<div class="review-item">' +
-                            '<div class="review-user">' +
-                                '<span>' + escapeHtml(rev.nama) + '</span>' +
-                                '<span class="review-time">' + escapeHtml(rev.waktu) + '</span>' +
-                            '</div>' +
-                            bintangHtml +
-                            '<div class="review-text">' + escapeHtml(rev.pesan) + '</div>' +
-                            renderMediaLampiranHtml(rev) +
-                            '<div class="review-actions">' +
-                                '<button type="button" class="btn-review-action' + (userReact === 'like' ? ' liked' : '') + '" onclick="toggleReaksiItem(\'' + reviewPath + '\', \'like\')">' + teksLike + '</button>' +
-                                '<button type="button" class="btn-review-action' + (userReact === 'dislike' ? ' disliked' : '') + '" onclick="toggleReaksiItem(\'' + reviewPath + '\', \'dislike\')">' + teksDislike + '</button>' +
-                                '<button type="button" class="btn-review-action" onclick="toggleFormBalas(\'' + safeKey + '\')">' + teksBalas + '</button>' +
-                            '</div>' +
-                            renderFormBalasHtml(repliesPath, safeKey, rev.nama || 'Pengguna', draftBalasanSementara) +
-                            renderNestedRepliesHtml(rev.replies, repliesPath, draftBalasanSementara, 1) +
-                        '</div>';
-                }
-
-                container.innerHTML = reviewsHtml;
-            }, function(error) {
-                console.error("Gagal memuat ulasan realtime: ", error);
-                updateRingkasanRatingMenu([]);
-                container.innerHTML = '<div class="no-review">Gagal memuat ulasan online. Periksa konfigurasi Realtime Database Anda.</div>';
-            });
-        }
-
-        function bukaFotoTabBaru(src) {
-            if (!src) return;
-            var w = window.open('');
-            if (w && w.document) {
-                w.document.write('<html><head><title>Foto Ulasan</title><style>body{margin:0;background:#0b132b;display:flex;justify-content:center;align-items:center;min-height:100vh;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body><img src="' + src.replace(/"/g, '&quot;') + '"></body></html>');
-            }
-        }
-
-        function kirimUlasan(event) {
-            event.preventDefault();
-            
-            var namaInput = document.getElementById('inputNama');
-            var pesanInput = document.getElementById('inputPesan');
-            var btnSubmit = document.getElementById('btnSubmitUlasan');
-            
-            var nama = namaInput.value.trim();
-            var pesan = pesanInput.value.trim();
-            if (!nama || !pesan) return;
-
-            if (!window.database) {
-                alert("Koneksi database belum siap. Mohon tunggu sebentar.");
-                return;
-            }
-
-            if (btnSubmit) {
-                btnSubmit.disabled = true;
-                btnSubmit.textContent = 'Mengirim...';
-            }
-
-            var now = new Date();
-            var waktuStr = now.getDate() + ' ' + namaBulanPanjang[now.getMonth()] + ' ' + now.getFullYear() + ', ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
-
-            var nodeNama = getNodeUlasanAktif();
-            var reviewsRef = window.dbRef(window.database, nodeNama);
-            var newReviewRef = window.dbPush(reviewsRef);
-            var newReviewKey = newReviewRef.key;
-
-            var mediaSnapshot = mediaUtamaState.file ? {
-                file: mediaUtamaState.file,
-                dataUrl: mediaUtamaState.dataUrl,
-                name: mediaUtamaState.name,
-                mime: mediaUtamaState.mime,
-                kind: mediaUtamaState.kind
-            } : null;
-
-            var payload = {
-                nama: nama,
-                pesan: pesan,
-                rating: ratingTerpilih,
-                fotoBase64: (mediaSnapshot && mediaSnapshot.kind === 'image') ? (mediaSnapshot.dataUrl || null) : null,
-                mediaDataUrl: (mediaSnapshot && mediaSnapshot.dataUrl) ? mediaSnapshot.dataUrl : null,
-                mediaKind: (mediaSnapshot && mediaSnapshot.kind) ? mediaSnapshot.kind : null,
-                mediaName: (mediaSnapshot && mediaSnapshot.name) ? mediaSnapshot.name : null,
-                likes: 0,
-                dislikes: 0,
-                waktu: waktuStr,
-                timestamp: Date.now()
-            };
-
-            window.dbSet(newReviewRef, payload)
-            .then(function() {
-                // Simpan teks, foto, video, voice note, dll ke Telegram
-                kirimDataKeTelegram({
-                    jenis: 'Ulasan Publik Baru',
-                    nama: nama,
-                    pesan: pesan,
-                    rating: ratingTerpilih,
-                    waktu: waktuStr,
-                    media: mediaSnapshot
+                validFolders.forEach(folder => {
+                    const opt = document.createElement('option');
+                    opt.value = folder;
+                    opt.textContent = folder;
+                    opt.selected = true; 
+                    selectEl.appendChild(opt);
                 });
 
-                // Otomatis dibalas AI ramah & sopan dengan hashtag @admin
-                if (newReviewKey) {
-                    kirimBalasanOtomatisAI(nodeNama + '/' + newReviewKey + '/replies', nama, pesan);
-                }
+                onFolderSelectedFromUpload();
+            } else {
+                selectEl.innerHTML = '<option value="">Gagal memuat folder dari Sistem</option>';
+            }
+        } catch (error) {
+            selectEl.innerHTML = '<option value="">Terjadi kesalahan koneksi</option>';
+        }
+    }
 
-                pesanInput.value = '';
-                hapusMediaUtama();
-                pilihRatingBintang(5);
-                if (btnSubmit) {
-                    btnSubmit.disabled = false;
-                    btnSubmit.textContent = 'Kirim Ulasan';
-                }
-            })
-            .catch(function(error) {
-                console.error("Gagal mengirim ulasan: ", error);
-                alert("Gagal mengirim ulasan. Periksa koneksi atau rules database Anda.");
-                if (btnSubmit) {
-                    btnSubmit.disabled = false;
-                    btnSubmit.textContent = 'Kirim Ulasan';
+    function onFolderSelectedFromUpload() {
+        const folderSelect = document.getElementById('targetFolderSelect');
+        const selectedFolder = folderSelect.value.trim();
+        const statusEl = document.getElementById('statusFile');
+
+        const now = new Date();
+        const monthNames = ["januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
+        const currentMonthName = monthNames[now.getMonth()];
+        const currentYear = now.getFullYear();
+        const targetValidFolder = `${currentMonthName} ${currentYear}`.toLowerCase();
+
+        if (selectedFolder && selectedFolder.toLowerCase() !== targetValidFolder) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Ditolak! Anda hanya boleh mengunggah ke folder bulan ini (<b>${targetValidFolder}</b>).`;
+            document.getElementById('filePathFile').value = '';
+            folderSelect.value = '';
+            return;
+        }
+
+        statusEl.innerHTML = '';
+        const fileName = `${getTodayDateKey()}.jpg`;
+
+        if (selectedFolder) {
+            const fullPath = `${selectedFolder}/${fileName}`;
+            document.getElementById('filePathFile').value = fullPath;
+            checkTodayFileExists(fullPath);
+        } else {
+            document.getElementById('filePathFile').value = '';
+        }
+    }
+
+    async function checkTodayFileExists(filePath) {
+        const token = getGitHubToken();
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
                 }
             });
-        }
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
+            const alertBox = document.getElementById('alreadyUploadedAlert');
+            const uploadFormSection = document.getElementById('uploadFormSection');
 
-        muatDatabaseJson(); 
-
-        function updateClock() {
-            var now = new Date();
-            var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            var el = document.getElementById('liveClock');
-            if (el) {
-                el.textContent =
-                    days[now.getDay()] + ", " + now.getDate() + " " + namaBulanPanjang[now.getMonth()] + " " + now.getFullYear() +
-                    " | " + String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0') + ":" + String(now.getSeconds()).padStart(2, '0') + " WIB";
+            if (response.ok) {
+                alertBox.classList.remove('hidden');
+                uploadFormSection.classList.add('hidden'); 
+            } else {
+                alertBox.classList.add('hidden');
+                uploadFormSection.classList.remove('hidden'); 
             }
+        } catch (error) {
+            console.error("Gagal memeriksa status file:", error);
         }
-        updateClock();
-        setInterval(updateClock, 1000);
+    }
 
-        function muatStatistikPengunjungPerTanggal(dateObj) {
-            var tglKey = dateObj.getDate() + "_" + listBulanSingkat[dateObj.getMonth()] + "_" + dateObj.getFullYear();
-            var tanggalFormat = dateObj.getDate() + " " + namaBulanPanjang[dateObj.getMonth()] + " " + dateObj.getFullYear();
-            
-            document.getElementById('statsDateLabel').textContent = tanggalFormat;
+    function handleFileSelection(input) {
+        const labelText = document.getElementById('fileLabelText');
+        if (input.files.length > 0) {
+            const file = input.files[0];
+            labelText.innerHTML = `File terpilih: <b style="color:var(--success)">${file.name}</b>`;
+        }
+    }
 
-            if (typeof unsubscribeVisitorFn === 'function') {
-                try { unsubscribeVisitorFn(); } catch (e) {}
-                unsubscribeVisitorFn = null;
-            }
+    // --- DETEKSI OTOMATIS DESKRIPSI MENU KE JSON (AMBIL REFERENSI DARI menu.json) ---
+    function detectMenuDescriptionAuto(fileName, dateKey) {
+        const statusAI = document.getElementById('statusAI');
+        const previewBox = document.getElementById('aiJsonPreviewBox');
+        const previewText = document.getElementById('aiJsonPreviewText');
 
-            jalankanSaatFirebaseSiap(function() {
-                var counterRef = window.dbRef(window.database, 'statistik_harian/' + tglKey + '/total_count');
+        statusAI.style.color = '#4f46e5';
+        statusAI.innerHTML = '<i class="fa-solid fa-gear fa-spin"></i> Mendeteksi deskripsi menu otomatis dari data menu.json (tanpa API Key)...';
 
-                unsubscribeVisitorFn = window.dbOnValue(counterRef, function(snapshot) {
-                    var countEl = document.getElementById('totalVisitorCount');
-                    if (!countEl) return;
-                    if (snapshot.exists()) {
-                        countEl.textContent = snapshot.val() + " Orang";
-                    } else {
-                        countEl.textContent = "0 Orang";
+        // Kumpulkan daftar item menu yang sudah ada di menu.json
+        const existingEntries = Object.values(menuJsonDataCache || {});
+        const kamusMenu = [
+            { key: "nasi", label: "Nasi" },
+            { key: "ayam", label: "Ayam Bumbu Sate" },
+            { key: "timun", label: "Dadu Timun" },
+            { key: "tempe", label: "Tempe mendoan" },
+            { key: "kelengkeng", label: "Kelengkeng" },
+            { key: "ikan", label: "Ikan Lele kremes" },
+            { key: "lele", label: "Ikan Lele kremes" },
+            { key: "tahu", label: "Tahu sc teriyaki" },
+            { key: "telur", label: "Telur bumbu kare" },
+            { key: "sayur", label: "Cah wortel sawi putih" },
+            { key: "wortel", label: "Cah wortel sawi putih" },
+            { key: "pisang", label: "Pisang" },
+            { key: "jeruk", label: "Jeruk" },
+            { key: "anggur", label: "Buah Anggur Muscat" },
+            { key: "susu", label: "Susu plain 125 ml" }
+        ];
+
+        existingEntries.forEach(entry => {
+            if (entry && Array.isArray(entry.items)) {
+                entry.items.forEach(itemLabel => {
+                    if (typeof itemLabel === 'string' && itemLabel.trim()) {
+                        const firstWord = itemLabel.trim().toLowerCase().split(/\s+/)[0];
+                        if (firstWord && !kamusMenu.some(k => k.label.toLowerCase() === itemLabel.trim().toLowerCase())) {
+                            kamusMenu.push({ key: firstWord, label: itemLabel.trim() });
+                        }
                     }
                 });
-            });
-        }
-    </script>
-
-    <!-- SKRIP UNTUK MENCEGAH LAYAR TIDUR / SLEEP (WAKE LOCK API) -->
-    <script>
-        var wakeLock = null;
-        async function requestWakeLock() {
-            if ('wakeLock' in navigator && typeof navigator.wakeLock.request === 'function') {
-                try {
-                    wakeLock = await navigator.wakeLock.request('screen');
-                } catch (err) {
-                    // Abaikan jika tidak diizinkan browser/device
-                }
-            }
-        }
-
-        requestWakeLock();
-
-        document.addEventListener('visibilitychange', async function() {
-            if (wakeLock !== null && document.visibilityState === 'visible') {
-                await requestWakeLock();
             }
         });
-    </script>
 
-    <!-- SKRIP PENGHITUNG PENGUNJUNG HARIAN (REALTIME DATABASE) -->
-    <script>
-        (function() {
-            jalankanSaatFirebaseSiap(function() {
-                if (!window.dbPush || !window.dbSet || !window.dbRunTransaction) return;
+        const cleanName = (fileName || "").toLowerCase().replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+        let detectedItems = [];
 
-                var now = new Date();
-                var tglKey = now.getDate() + "_" + listBulanSingkat[now.getMonth()] + "_" + now.getFullYear();
-                var jamFormat = String(now.getHours()).padStart(2, '0') + ":" + String(now.getMinutes()).padStart(2, '0') + ":" + String(now.getSeconds()).padStart(2, '0') + " WIB";
-
-                var counterRef = window.dbRef(window.database, 'statistik_harian/' + tglKey + '/total_count');
-                var logBaruRef = window.dbPush(window.dbRef(window.database, 'statistik_harian/' + tglKey + '/riwayat_akses'));
-                
-                window.dbSet(logBaruRef, {
-                    jam: jamFormat,
-                    timestamp: Date.now()
-                });
-
-                window.dbRunTransaction(counterRef, function(currentData) {
-                    return (currentData || 0) + 1;
-                }).catch(function() {});
-            });
-        })();
-    </script>
-
-    <!-- SKRIP AUTO-SCROLL KHUSUS PADA KONTEN AREA (DIADAPTASI PER DEVICE) -->
-    <script>
-        var isAutoScrolling = true;
-        var scrollDirection = 1;
-        var jedaInteraksiTimer = null;
-
-        function jedaAutoScrollSementara() {
-            isAutoScrolling = false;
-            if (jedaInteraksiTimer) {
-                clearTimeout(jedaInteraksiTimer);
+        kamusMenu.forEach(item => {
+            if (cleanName.includes(item.key) && !detectedItems.includes(item.label)) {
+                detectedItems.push(item.label);
             }
-            jedaInteraksiTimer = setTimeout(function() {
-                isAutoScrolling = true;
-            }, 15000);
+        });
+
+        // Jika sudah ada data untuk tanggal/key yang sama di menu.json, pakai polanya sebagai acuan
+        const templateFromJson = menuJsonDataCache[dateKey] || existingEntries[existingEntries.length - 1] || null;
+
+        if (detectedItems.length === 0) {
+            if (templateFromJson && Array.isArray(templateFromJson.items) && templateFromJson.items.length > 0) {
+                detectedItems = templateFromJson.items.slice();
+            } else {
+                detectedItems = [
+                    "Nasi",
+                    "Ayam Bumbu Sate",
+                    "Dadu Timun",
+                    "Tempe mendoan",
+                    "Kelengkeng"
+                ];
+            }
         }
 
-        function autoScrollPage() {
-            if (!isAutoScrolling) return;
-
-            var scrollArea = document.getElementById('scrollArea');
-            if (!scrollArea) return;
-
-            var maxScrollHeight = scrollArea.scrollHeight - scrollArea.clientHeight;
-            if (maxScrollHeight <= 0) return;
-
-            var currentScrollPos = scrollArea.scrollTop;
-
-            if (currentScrollPos >= maxScrollHeight - 10) {
-                scrollDirection = -1;
-            } else if (currentScrollPos <= 10) {
-                scrollDirection = 1;
+        const defaultNutrition = {
+            besar: {
+                energi: "768 kkal",
+                protein: "24,6 gram",
+                lemak: "20,3 gram",
+                karbo: "113,6 gram",
+                serat: "5,1 gram"
+            },
+            kecil: {
+                energi: "588,4 kkal",
+                protein: "21,6 gram",
+                lemak: "20,1 gram",
+                karbo: "73,8 gram",
+                serat: "4,5 gram"
             }
+        };
 
-            var langkah = isLowSpec ? 3 : 1.5;
-            var nextPos = currentScrollPos + (scrollDirection * langkah);
+        const nutritionObj = (templateFromJson && templateFromJson.nutrition)
+            ? templateFromJson.nutrition
+            : defaultNutrition;
 
-            if (isLowSpec) {
-                scrollArea.scrollTop = nextPos;
+        const entryObj = {
+            [dateKey]: {
+                items: detectedItems,
+                nutrition: nutritionObj,
+                benefits: [
+                    `${detectedItems[1] || "Lauk utama"} dan ${detectedItems[3] || "lauk pendamping"} menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat ${detectedItems[0] || "nasi"} untuk mencukupi kebutuhan energi harian.`,
+                    `${detectedItems[2] || "Sayuran"} dan buah ${detectedItems[4] || "segar"} kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh.`
+                ]
+            }
+        };
+
+        statusAI.style.color = '#10b981';
+        statusAI.innerHTML = '<i class="fa-solid fa-circle-check"></i> Deskripsi menu otomatis siap dimasukkan ke menu.json!';
+        previewBox.classList.remove('hidden');
+        previewText.textContent = JSON.stringify(entryObj, null, 4);
+
+        return entryObj;
+    }
+
+    // --- FUNGSI UPDATE OTOMATIS KE FILE menu.json DI GITHUB ---
+    async function appendMenuToGitHubJSON(token, newEntryObj) {
+        const statusAI = document.getElementById('statusAI');
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(JSON_MENU_FILE)}`;
+
+        statusAI.style.color = '#4f46e5';
+        statusAI.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Mengunggah deskripsi ke ${JSON_MENU_FILE}...`;
+
+        let existingJson = { ...menuJsonDataCache };
+        let sha = null;
+
+        try {
+            const getRes = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (getRes.ok) {
+                const fileData = await getRes.json();
+                sha = fileData.sha;
+                const decodedStr = decodeURIComponent(escape(atob(fileData.content)));
+                existingJson = JSON.parse(decodedStr);
+            }
+        } catch (e) {
+            console.warn("Membuat file JSON baru karena belum ditemukan atau kosong.");
+        }
+
+        const updatedJson = { ...existingJson, ...newEntryObj };
+        menuJsonDataCache = updatedJson;
+        const formattedJsonString = JSON.stringify(updatedJson, null, 4);
+        const base64JsonContent = btoa(unescape(encodeURIComponent(formattedJsonString)));
+
+        try {
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify({
+                    message: `Update otomatis deskripsi menu (${Object.keys(newEntryObj)[0]}) di ${JSON_MENU_FILE}`,
+                    content: base64JsonContent,
+                    branch: GITHUB_BRANCH,
+                    ...(sha && { sha: sha })
+                })
+            });
+
+            if (putRes.ok) {
+                statusAI.style.color = '#10b981';
+                statusAI.innerHTML = `<i class="fa-solid fa-circle-check"></i> Deskripsi menu otomatis masuk ke <b>${JSON_MENU_FILE}</b>!`;
             } else {
-                try {
-                    scrollArea.scrollBy({
-                        top: scrollDirection * langkah,
-                        behavior: 'smooth'
-                    });
-                } catch (e) {
-                    scrollArea.scrollTop = nextPos;
+                const errData = await putRes.json();
+                statusAI.style.color = '#dc2626';
+                statusAI.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Gagal menyimpan JSON: ${errData.message}`;
+            }
+        } catch (err) {
+            statusAI.style.color = '#dc2626';
+            statusAI.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Error koneksi saat update JSON: ${err.message}`;
+        }
+    }
+
+    async function loadGitHubFileList() {
+        const token = getGitHubToken();
+        const selectEl = document.getElementById('repoFileSelect');
+        selectEl.innerHTML = '<option value="">Sedang memindai file di Sistem...</option>';
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/git/trees/${GITHUB_BRANCH}?recursive=1`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                selectEl.innerHTML = '<option value="">-- Pilih file dari daftar di bawah --</option>';
+                
+                const files = data.tree.filter(item => item.type === 'blob');
+
+                if (files.length === 0) {
+                    selectEl.innerHTML = '<option value="">Repository kosong</option>';
+                    return;
+                }
+
+                files.forEach(file => {
+                    const opt = document.createElement('option');
+                    opt.value = file.path;
+                    opt.textContent = file.path;
+                    if (file.path === JSON_MENU_FILE) {
+                        opt.selected = true;
+                    }
+                    selectEl.appendChild(opt);
+                });
+            } else {
+                selectEl.innerHTML = '<option value="">Gagal memuat daftar file</option>';
+            }
+        } catch (error) {
+            selectEl.innerHTML = '<option value="">Terjadi kesalahan koneksi</option>';
+        }
+    }
+
+    function onFileSelectedFromDropdown() {
+        const selectEl = document.getElementById('repoFileSelect');
+        const pathInput = document.getElementById('filePathCode');
+        if (selectEl.value) {
+            pathInput.value = selectEl.value;
+            loadExistingCode();
+        }
+    }
+
+    async function uploadFileToGitHub() {
+        const token = getGitHubToken();
+        const fileInput = document.getElementById('fileInput');
+        const filePath = document.getElementById('filePathFile').value.trim();
+        const statusEl = document.getElementById('statusFile');
+        const btnUpload = document.getElementById('btnUploadMain');
+
+        if (!filePath) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Pilih folder tujuan yang valid terlebih dahulu!';
+            return;
+        }
+
+        if (fileInput.files.length === 0) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Silakan pilih berkas foto terlebih dahulu!';
+            return;
+        }
+
+        btnUpload.disabled = true;
+        statusEl.style.color = '#4f46e5';
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa ketersediaan file...';
+
+        await loadMenuJsonReference(token);
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+
+        try {
+            const checkRes = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (checkRes.ok) {
+                statusEl.style.color = '#dc2626';
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Peringatan: File <b>${filePath}</b> sudah ada!`;
+                btnUpload.disabled = false;
+                return;
+            }
+        } catch (e) {}
+
+        const file = fileInput.files[0];
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membaca file...';
+
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = async function () {
+            const base64Content = reader.result.split(',')[1];
+            const dateKey = getTodayDateKey();
+
+            // 1. Deteksi otomatis deskripsi menu ke JSON (mengacu pada menu.json, tanpa API Key)
+            const autoMenuData = detectMenuDescriptionAuto(file.name, dateKey);
+
+            // 2. Upload foto & update menu.json ke GitHub
+            await sendDataToGitHubNewOnly(token, filePath, base64Content, statusEl, `Tambah file ${filePath}`, autoMenuData);
+            btnUpload.disabled = false;
+        };
+        reader.onerror = function (error) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = 'Gagal membaca file: ' + error;
+            btnUpload.disabled = false;
+        };
+    }
+
+    // --- FUNGSI KIRIM NOTIFIKASI WHATSAPP DENGAN STATUS DI WEB ---
+    async function sendWhatsAppNotification(filePath) {
+        const waStatusEl = document.getElementById('statusWhatsApp');
+        
+        if (!WHATSAPP_TOKEN || WHATSAPP_TOKEN === 'MASUKKAN_TOKEN_WHATSAPP_ANDA_DISINI') {
+            if (waStatusEl) {
+                waStatusEl.style.color = '#f59e0b';
+                waStatusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Token WhatsApp belum diisi.';
+            }
+            return;
+        }
+
+        const websiteUrl = 'https://menumbg-cyan.vercel.app/';
+        const message = `✨ *PEMBERITAHUAN UPLOAD MENU MBG* ✨\n\nAdmin telah berhasil mengunggah foto menu baru.\n📁 *File:* ${filePath}\n\nSilakan cek foto & info gizi menu terbaru di:\n🔗 ${websiteUrl}\n\nTerima kasih!`;
+
+        const waPayload = new URLSearchParams();
+        waPayload.append('target', WHATSAPP_TARGET);
+        waPayload.append('message', message);
+
+        try {
+            const response = await fetch('https://api.fonnte.com/send', {
+                method: 'POST',
+                headers: {
+                    'Authorization': WHATSAPP_TOKEN
+                },
+                body: waPayload
+            });
+
+            const result = await response.json();
+
+            if (waStatusEl) {
+                if (result.status === true || response.ok) {
+                    waStatusEl.style.color = '#10b981';
+                } else {
+                    waStatusEl.style.color = '#dc2626';
+                    waStatusEl.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> WhatsApp Gagal: ${result.reason || 'Token salah / Device disconnect'}`;
                 }
             }
+        } catch (err) {
+            if (waStatusEl) {
+                waStatusEl.style.color = '#dc2626';
+                waStatusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Gagal terhubung ke server WhatsApp Gateway.';
+            }
+        }
+    }
+
+    async function loadExistingCode() {
+        const token = getGitHubToken();
+        const filePath = document.getElementById('filePathCode').value.trim();
+        const statusEl = document.getElementById('statusCode');
+        const codeContentEl = document.getElementById('codeContent');
+        const imagePreviewBox = document.getElementById('imagePreviewBox');
+        const adminImagePreview = document.getElementById('adminImagePreview');
+        const codeEditorGroup = document.getElementById('codeEditorGroup');
+
+        if (!filePath) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> file tidak boleh kosong!';
+            return;
         }
 
-        var intervalScrollMs = isLowSpec ? 60 : 30;
-        var autoScrollInterval = setInterval(autoScrollPage, intervalScrollMs);
+        const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(filePath);
 
-        var scrollAreaEl = document.getElementById('scrollArea');
-        if (scrollAreaEl) {
-            scrollAreaEl.addEventListener('wheel', jedaAutoScrollSementara, { passive: true });
-            scrollAreaEl.addEventListener('touchstart', jedaAutoScrollSementara, { passive: true });
+        statusEl.style.color = '#4f46e5';
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengambil data...';
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                
+                if (isImage) {
+                    imagePreviewBox.classList.remove('hidden');
+                    adminImagePreview.src = data.download_url;
+                    codeEditorGroup.classList.add('hidden');
+                } else {
+                    imagePreviewBox.classList.add('hidden');
+                    codeEditorGroup.classList.remove('hidden');
+                    
+                    const decodedContent = decodeURIComponent(escape(atob(data.content)));
+                    codeContentEl.value = decodedContent;
+                    if (filePath === JSON_MENU_FILE) {
+                        try { menuJsonDataCache = JSON.parse(decodedContent); } catch (e) {}
+                    }
+                }
+
+                statusEl.style.color = '#10b981';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> File berhasil dimuat!';
+            } else {
+                statusEl.style.color = '#f59e0b';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-info"></i> File belum ada.';
+                imagePreviewBox.classList.add('hidden');
+                codeEditorGroup.classList.remove('hidden');
+            }
+        } catch (error) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = 'Error: ' + error.message;
         }
-    </script>
+    }
+
+    function updateCodeToGitHub() {
+        const token = getGitHubToken();
+        const filePath = document.getElementById('filePathCode').value.trim();
+        const codeContent = document.getElementById('codeContent').value;
+        const statusEl = document.getElementById('statusCode');
+
+        if (!filePath || !codeContent) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Path dan isi kode tidak boleh kosong!';
+            return;
+        }
+
+        statusEl.style.color = '#4f46e5';
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengonversi data...';
+
+        const base64Content = btoa(unescape(encodeURIComponent(codeContent)));
+        sendDataToGitHubWithSha(token, filePath, base64Content, statusEl, `Update kode ${filePath}`, true);
+    }
+
+    async function deleteFileFromGitHub() {
+        const token = getGitHubToken();
+        const filePath = document.getElementById('filePathCode').value.trim();
+        const statusEl = document.getElementById('statusCode');
+
+        if (!filePath) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Pilih atau ketik path file yang ingin dihapus!';
+            return;
+        }
+
+        if (!confirm(`Apakah Anda yakin ingin menghapus file "${filePath}" dari Sistem?`)) {
+            return;
+        }
+
+        statusEl.style.color = '#4f46e5';
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memeriksa file...';
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+
+        try {
+            const getRes = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (!getRes.ok) {
+                statusEl.style.color = '#dc2626';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> File tidak ditemukan';
+                return;
+            }
+
+            const fileData = await getRes.json();
+            const sha = fileData.sha;
+
+            statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menghapus file...';
+
+            const deleteRes = await fetch(apiUrl, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify({
+                    message: `Hapus file ${filePath}`,
+                    sha: sha,
+                    branch: GITHUB_BRANCH
+                })
+            });
+
+            if (deleteRes.ok) {
+                statusEl.style.color = '#10b981';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> File berhasil dihapus!';
+                
+                document.getElementById('filePathCode').value = '';
+                document.getElementById('codeContent').value = '';
+                document.getElementById('imagePreviewBox').classList.add('hidden');
+                document.getElementById('codeEditorGroup').classList.remove('hidden');
+                
+                loadGitHubFileList();
+            } else {
+                const errResult = await deleteRes.json();
+                statusEl.style.color = '#dc2626';
+                statusEl.innerHTML = 'Gagal menghapus: ' + (errResult.message || 'Kesalahan sistem');
+            }
+        } catch (error) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = 'Error koneksi: ' + error.message;
+        }
+    }
+
+    async function sendDataToGitHubNewOnly(token, filePath, base64Content, statusEl, commitMessage, aiMenuData = null) {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+        
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim file foto ke Sistem...';
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify({
+                    message: commitMessage,
+                    content: base64Content,
+                    branch: GITHUB_BRANCH
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                statusEl.style.color = '#10b981';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Berhasil! Foto menu sukses diunggah.';
+                
+                if (aiMenuData) {
+                    await appendMenuToGitHubJSON(token, aiMenuData);
+                }
+
+                await sendWhatsAppNotification(filePath);
+
+                loadGitHubFileList();
+                checkTodayFileExists(filePath);
+            } else {
+                statusEl.style.color = '#dc2626';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Gagal: ' + (result.message || 'Terjadi kesalahan sistem');
+            }
+        } catch (error) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Error koneksi: ' + error.message;
+        }
+    }
+
+    async function sendDataToGitHubWithSha(token, filePath, base64Content, statusEl, commitMessage, isAdmin) {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${encodeURI(filePath)}`;
+        
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengecek status file...';
+        let sha = null;
+
+        try {
+            const getRes = await fetch(apiUrl, {
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json'
+                }
+            });
+
+            if (getRes.ok) {
+                const data = await getRes.json();
+                sha = data.sha; 
+            }
+        } catch (e) {}
+
+        statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan perubahan...';
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/vnd.github.v3+json'
+                },
+                body: JSON.stringify({
+                    message: commitMessage,
+                    content: base64Content,
+                    branch: GITHUB_BRANCH,
+                    ...(sha && { sha: sha })
+                })
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                statusEl.style.color = '#10b981';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Berhasil diperbarui!';
+                if (filePath === JSON_MENU_FILE) {
+                    try { menuJsonDataCache = JSON.parse(decodeURIComponent(escape(atob(base64Content)))); } catch (e) {}
+                }
+                if (isAdmin) {
+                    loadGitHubFileList();
+                }
+            } else {
+                statusEl.style.color = '#dc2626';
+                statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Gagal: ' + (result.message || 'Kesalahan sistem');
+            }
+        } catch (error) {
+            statusEl.style.color = '#dc2626';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Error: ' + error.message;
+        }
+    }
+</script>
+
 </body>
 </html>
