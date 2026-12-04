@@ -1148,7 +1148,7 @@
                     method: 'POST',
                     body: formData
                 })
-                .then(function(res) { return res.json(); })
+                .then(function(res) { return res.(); })
                 .then(function(data) {
                     // Fallback ke sendDocument jika format audio/video tertentu ditolak endpoint khusus
                     if (!data || !data.ok) {
@@ -1168,8 +1168,8 @@
             } else {
                 return fetch(baseUrl + '/sendMessage', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
+                    headers: { 'Content-Type': 'application/' },
+                    body: .stringify({
                         chat_id: TELEGRAM_CHAT_ID,
                         text: captionText
                     })
@@ -1755,10 +1755,10 @@
         }
 
         function muatDatabaseJson() {
-            fetch('data_3.json', { cache: isLowSpec ? 'force-cache' : 'default' })
+            fetch('menu.json', { cache: isLowSpec ? 'force-cache' : 'default' })
                 .then(function(response) {
                     if (!response.ok) {
-                        throw new Error('Gagal memuat file data_3.json');
+                        throw new Error('Gagal memuat file menu.json');
                     }
                     return response.json();
                 })
@@ -1771,7 +1771,7 @@
                 })
                 .catch(function(error) {
                     console.error('Error:', error);
-                    document.getElementById('containerDescItems').innerHTML = '<div class="empty-desc">Gagal memuat file database JSON. Pastikan file data_3.json ada di satu folder.</div>';
+                    document.getElementById('containerDescItems').innerHTML = '<div class="empty-desc">Gagal memuat file database JSON. Pastikan file menu.json ada di satu folder.</div>';
                     var nowFallback = new Date();
                     setTanggalKeInput(nowFallback);
                     prosesTampilkanMenuDariDate(nowFallback);
