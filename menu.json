@@ -1,33 +1,110 @@
 {
     "sep1": {
-        "items": ["Ayam Saus Bolognese", "Kebab", "Selada Timun", "Buah Kelengkeng", "Tahu Goreng"],
+        "items": [
+            "Ayam Saus Bolognese",
+            "Kebab",
+            "Selada Timun",
+            "Buah Kelengkeng",
+            "Tahu Goreng"
+        ],
         "nutrition": {
-            "besar": { "energi": "496.35 Kkl", "protein": "15.16 Gr", "lemak": "25.725 Gr", "karbo": "102.9 Gr", "serat": "5.375 Gr" },
-            "kecil": { "energi": "453.25 kkl", "protein": "15.16 Gr", "lemak": "21.725 Gr", "karbo": "56.14 Gr", "serat": "5.375 Gr" }
+            "besar": {
+                "energi": "496.35 Kkl",
+                "protein": "15.16 Gr",
+                "lemak": "25.725 Gr",
+                "karbo": "102.9 Gr",
+                "serat": "5.375 Gr"
+            },
+            "kecil": {
+                "energi": "453.25 kkl",
+                "protein": "15.16 Gr",
+                "lemak": "21.725 Gr",
+                "karbo": "56.14 Gr",
+                "serat": "5.375 Gr"
+            }
         },
-        "benefits": ["Kombinasi karbohidrat dan protein seimbang untuk energi harian."]
+        "benefits": [
+            "Kombinasi karbohidrat dan protein seimbang untuk energi harian."
+        ]
     },
     "sep2": {
-        "items": ["Nasi Putih", "Ayam Tariyaki", "Cah Labu Siam", "Tahu Kecap", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Tariyaki",
+            "Cah Labu Siam",
+            "Tahu Kecap",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "747.7 Kkl", "protein": "29.5 Gr", "lemak": "23.4 Gr", "karbo": "104.7 Gr", "serat": "7.5 Gr" },
-            "kecil": { "energi": "614.7 kkl", "protein": "26.5 Gr", "lemak": "23.2 Gr", "karbo": "73.1 Gr", "serat": "6.9 Gr" }
+            "besar": {
+                "energi": "747.7 Kkl",
+                "protein": "29.5 Gr",
+                "lemak": "23.4 Gr",
+                "karbo": "104.7 Gr",
+                "serat": "7.5 Gr"
+            },
+            "kecil": {
+                "energi": "614.7 kkl",
+                "protein": "26.5 Gr",
+                "lemak": "23.2 Gr",
+                "karbo": "73.1 Gr",
+                "serat": "6.9 Gr"
+            }
         },
-        "benefits": ["Sumber energi dan karbohidrat kompleks."]
+        "benefits": [
+            "Sumber energi dan karbohidrat kompleks."
+        ]
     },
     "sep3": {
-        "items": ["Roti Tawar + Susu Full Cream", "Ketan Hitam / Kacang Hijau", "Telur Puyuh", "Buah Kelengkeng"],
+        "items": [
+            "Roti Tawar + Susu Full Cream",
+            "Ketan Hitam / Kacang Hijau",
+            "Telur Puyuh",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "468.9 Kkl", "protein": "18.7 Gr", "lemak": "12.4 Gr", "karbo": "73.1 Gr", "serat": "6.5 Gr" },
-            "kecil": { "energi": "468.9 Kkl", "protein": "18.7 Gr", "lemak": "12.4 Gr", "karbo": "73.1 Gr", "serat": "6.5 Gr" }
+            "besar": {
+                "energi": "468.9 Kkl",
+                "protein": "18.7 Gr",
+                "lemak": "12.4 Gr",
+                "karbo": "73.1 Gr",
+                "serat": "6.5 Gr"
+            },
+            "kecil": {
+                "energi": "468.9 Kkl",
+                "protein": "18.7 Gr",
+                "lemak": "12.4 Gr",
+                "karbo": "73.1 Gr",
+                "serat": "6.5 Gr"
+            }
         },
-        "benefits": ["Kandungan kalsium dan protein mendukung kesehatan tulang."]
+        "benefits": [
+            "Kandungan kalsium dan protein mendukung kesehatan tulang."
+        ]
     },
     "sep4": {
-        "items": ["Nasi Putih", "Tumis Wortel Jagung", "Tempe Orek", "Telur Pindang", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Tumis Wortel Jagung",
+            "Tempe Orek",
+            "Telur Pindang",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "703.1 Kkl", "protein": "24.9 Gr", "lemak": "17.8 Gr", "karbo": "98.8 Gr", "serat": "5.7 Gr" },
-            "kecil": { "energi": "523.4 Kkl", "protein": "21.9 Gr", "lemak": "17.6 Gr", "karbo": "59 Gr", "serat": "5.1 Gr" }
+            "besar": {
+                "energi": "703.1 Kkl",
+                "protein": "24.9 Gr",
+                "lemak": "17.8 Gr",
+                "karbo": "98.8 Gr",
+                "serat": "5.7 Gr"
+            },
+            "kecil": {
+                "energi": "523.4 Kkl",
+                "protein": "21.9 Gr",
+                "lemak": "17.6 Gr",
+                "karbo": "59 Gr",
+                "serat": "5.1 Gr"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dan protein lengkap untuk energi dan daya tahan tubuh.",
@@ -35,10 +112,28 @@
         ]
     },
     "sep14": {
-        "items": ["Nasi Putih", "Chicken Ball", "Cah Sawi Putih", "Semur Tahu", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Ball",
+            "Cah Sawi Putih",
+            "Semur Tahu",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "765.7 Kkl", "protein": "29 Gr", "lemak": "22.5 Gr", "karbo": "99.4 Gr", "serat": "5 Gr" },
-            "kecil": { "energi": "586 kkl", "protein": "26 Gr", "lemak": "22.3 Gr", "karbo": "59.6 Gr", "serat": "4.4 Gr" }
+            "besar": {
+                "energi": "765.7 Kkl",
+                "protein": "29 Gr",
+                "lemak": "22.5 Gr",
+                "karbo": "99.4 Gr",
+                "serat": "5 Gr"
+            },
+            "kecil": {
+                "energi": "586 kkl",
+                "protein": "26 Gr",
+                "lemak": "22.3 Gr",
+                "karbo": "59.6 Gr",
+                "serat": "4.4 Gr"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dan protein tinggi mendukung energi serta pemulihan jaringan tubuh.",
@@ -46,10 +141,28 @@
         ]
     },
     "sep15": {
-        "items": ["Nasi Putih", "Ayam Saus Padang", "Cah Jagung Pakcoy", "Tahu Cryspi", "Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Saus Padang",
+            "Cah Jagung Pakcoy",
+            "Tahu Cryspi",
+            "Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "788.8 Kkl", "protein": "28.5 Gr", "lemak": "23.4 Gr", "karbo": "120 Gr", "serat": "5,4 Gr" },
-            "kecil": { "energi": "609.1 kkl", "protein": "25.5 Gr", "lemak": "23.2 Gr", "karbo": "80.2 Gr", "serat": "4.8 Gr" }
+            "besar": {
+                "energi": "788.8 Kkl",
+                "protein": "28.5 Gr",
+                "lemak": "23.4 Gr",
+                "karbo": "120 Gr",
+                "serat": "5,4 Gr"
+            },
+            "kecil": {
+                "energi": "609.1 kkl",
+                "protein": "25.5 Gr",
+                "lemak": "23.2 Gr",
+                "karbo": "80.2 Gr",
+                "serat": "4.8 Gr"
+            }
         },
         "benefits": [
             "Kandungan protein dan karbohidrat seimbang untuk menunjang aktivitas harian.",
@@ -57,10 +170,28 @@
         ]
     },
     "sep16": {
-        "items": ["Nasi Putih", "Chicken Katsu", "Tumis Wortel", "Tahu Lada Hitam", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Katsu",
+            "Tumis Wortel",
+            "Tahu Lada Hitam",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "714.5 Kkl", "protein": "24.4 Gr", "lemak": "20.2 Gr", "karbo": "96.5 Gr", "serat": "6.2 Gr" },
-            "kecil": { "energi": "621 kkl", "protein": "21.4 Gr", "lemak": "25 Gr", "karbo": "56.7 Gr", "serat": "5.6 Gr" }
+            "besar": {
+                "energi": "714.5 Kkl",
+                "protein": "24.4 Gr",
+                "lemak": "20.2 Gr",
+                "karbo": "96.5 Gr",
+                "serat": "6.2 Gr"
+            },
+            "kecil": {
+                "energi": "621 kkl",
+                "protein": "21.4 Gr",
+                "lemak": "25 Gr",
+                "karbo": "56.7 Gr",
+                "serat": "5.6 Gr"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dan protein mendukung kebutuhan energi dan daya tahan tubuh.",
@@ -68,10 +199,28 @@
         ]
     },
     "sep17": {
-        "items": ["Kentang Rebus", "Pangsit", "Kol", "Bumbu Kacang", "Kelengkeng"],
+        "items": [
+            "Kentang Rebus",
+            "Pangsit",
+            "Kol",
+            "Bumbu Kacang",
+            "Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "417.6 Kkl", "protein": "87.5 Gr", "lemak": "12.4 Gr", "karbo": "54.75 Gr", "serat": "5.05 Gr" },
-            "kecil": { "energi": "394.36 kkl", "protein": "8.25 Gr", "lemak": "12.30 Gr", "karbo": "49.34 Gr", "serat": "46.7 Gr" }
+            "besar": {
+                "energi": "417.6 Kkl",
+                "protein": "87.5 Gr",
+                "lemak": "12.4 Gr",
+                "karbo": "54.75 Gr",
+                "serat": "5.05 Gr"
+            },
+            "kecil": {
+                "energi": "394.36 kkl",
+                "protein": "8.25 Gr",
+                "lemak": "12.30 Gr",
+                "karbo": "49.34 Gr",
+                "serat": "46.7 Gr"
+            }
         },
         "benefits": [
             "Kentang rebus menyediakan sumber karbohidrat kompleks yang baik untuk energi harian.",
@@ -79,10 +228,29 @@
         ]
     },
     "sep18": {
-        "items": ["Nasi Putih", "Telur Ceplok / Telur Orek", "Tempe Orek", "Tumis Sawi Putih Wortel", "Jeruk", "Saus Sambal"],
+        "items": [
+            "Nasi Putih",
+            "Telur Ceplok / Telur Orek",
+            "Tempe Orek",
+            "Tumis Sawi Putih Wortel",
+            "Jeruk",
+            "Saus Sambal"
+        ],
         "nutrition": {
-            "besar": { "energi": "417.6 Kkl", "protein": "87.5 Gr", "lemak": "12.4 Gr", "karbo": "54.75 Gr", "serat": "5.05 Gr" },
-            "kecil": { "energi": "394.36 kkl", "protein": "8.25 Gr", "lemak": "12.30 Gr", "karbo": "49.34 Gr", "serat": "46.7 Gr" }
+            "besar": {
+                "energi": "417.6 Kkl",
+                "protein": "87.5 Gr",
+                "lemak": "12.4 Gr",
+                "karbo": "54.75 Gr",
+                "serat": "5.05 Gr"
+            },
+            "kecil": {
+                "energi": "394.36 kkl",
+                "protein": "8.25 Gr",
+                "lemak": "12.30 Gr",
+                "karbo": "49.34 Gr",
+                "serat": "46.7 Gr"
+            }
         },
         "benefits": [
             "Kombinasi nasi, telur, dan tempe orek menyediakan asupan protein dan karbohidrat yang stabil untuk aktivitas harian.",
@@ -90,10 +258,28 @@
         ]
     },
     "sep21": {
-        "items": ["Nasi Putih", "Perkedel Ayam Semur", "Tumis Labu Siam", "Tahu Goreng", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Perkedel Ayam Semur",
+            "Tumis Labu Siam",
+            "Tahu Goreng",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "765.7 Kkl", "protein": "29 Gr", "lemak": "22.5 Gr", "karbo": "99.4 Gr", "serat": "5 Gr" },
-            "kecil": { "energi": "586 kkl", "protein": "26 Gr", "lemak": "22.3 Gr", "karbo": "59.6 Gr", "serat": "4.4 Gr" }
+            "besar": {
+                "energi": "765.7 Kkl",
+                "protein": "29 Gr",
+                "lemak": "22.5 Gr",
+                "karbo": "99.4 Gr",
+                "serat": "5 Gr"
+            },
+            "kecil": {
+                "energi": "586 kkl",
+                "protein": "26 Gr",
+                "lemak": "22.3 Gr",
+                "karbo": "59.6 Gr",
+                "serat": "4.4 Gr"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dan protein tinggi mendukung energi serta pemulihan jaringan tubuh.",
@@ -101,10 +287,28 @@
         ]
     },
     "sep22": {
-        "items": ["Nasi Putih", "Telur Ayam", "Gyoza Vegetable", "Tahu Pong Crispy", "Buah Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Telur Ayam",
+            "Gyoza Vegetable",
+            "Tahu Pong Crispy",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "646.7 kkal", "protein": "22.2 g", "lemak": "9.2 g", "karbo": "120.8 g", "serat": "4.2 g" },
-            "kecil": { "energi": "467 kkal", "protein": "19.2 g", "lemak": "9 g", "karbo": "81 g", "serat": "3.6 g" }
+            "besar": {
+                "energi": "646.7 kkal",
+                "protein": "22.2 g",
+                "lemak": "9.2 g",
+                "karbo": "120.8 g",
+                "serat": "4.2 g"
+            },
+            "kecil": {
+                "energi": "467 kkal",
+                "protein": "19.2 g",
+                "lemak": "9 g",
+                "karbo": "81 g",
+                "serat": "3.6 g"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dari nasi serta protein dari telur mendukung pemenuhan energi harian.",
@@ -112,10 +316,29 @@
         ]
     },
     "sep23": {
-        "items": ["Nasi Putih", "Ikan Nila Krispy", "Tempe Oseng Kecap", "Cah Labu siam Wortel", "Buah Jeruk", "Saus Lada Hitam"],
+        "items": [
+            "Nasi Putih",
+            "Ikan Nila Krispy",
+            "Tempe Oseng Kecap",
+            "Cah Labu siam Wortel",
+            "Buah Jeruk",
+            "Saus Lada Hitam"
+        ],
         "nutrition": {
-            "besar": { "energi": "830.2 kkal", "protein": "44.1 g", "lemak": "19.6 g", "karbo": "97.1 g", "serat": "7 g" },
-            "kecil": { "energi": "650.5 kkal", "protein": "41.1 g", "lemak": "19.4 g", "karbo": "57.3 g", "serat": "6.5 g" }
+            "besar": {
+                "energi": "830.2 kkal",
+                "protein": "44.1 g",
+                "lemak": "19.6 g",
+                "karbo": "97.1 g",
+                "serat": "7 g"
+            },
+            "kecil": {
+                "energi": "650.5 kkal",
+                "protein": "41.1 g",
+                "lemak": "19.4 g",
+                "karbo": "57.3 g",
+                "serat": "6.5 g"
+            }
         },
         "benefits": [
             "Ikan nila krispy menyediakan protein tinggi untuk mendukung pertumbuhan dan pemulihan jaringan tubuh.",
@@ -123,10 +346,28 @@
         ]
     },
     "sep24": {
-        "items": ["Nasi Putih", "Chicken Fingers Katsu", "Cah Sawi Putih", "Tempe Orek", "Buah Anggur"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Fingers Katsu",
+            "Cah Sawi Putih",
+            "Tempe Orek",
+            "Buah Anggur"
+        ],
         "nutrition": {
-            "besar": { "energi": "768.1 kkal", "protein": "24.6 g", "lemak": "20.3 g", "karbo": "113.6 g", "serat": "5.1 g" },
-            "kecil": { "energi": "588.4 kkal", "protein": "21.6 g", "lemak": "20.1 g", "karbo": "73.8 g", "serat": "4.5 g" }
+            "besar": {
+                "energi": "768.1 kkal",
+                "protein": "24.6 g",
+                "lemak": "20.3 g",
+                "karbo": "113.6 g",
+                "serat": "5.1 g"
+            },
+            "kecil": {
+                "energi": "588.4 kkal",
+                "protein": "21.6 g",
+                "lemak": "20.1 g",
+                "karbo": "73.8 g",
+                "serat": "4.5 g"
+            }
         },
         "benefits": [
             "Kombinasi karbohidrat dan protein dari chicken katsu serta tempe orek efektif menjaga stamina harian.",
@@ -134,10 +375,28 @@
         ]
     },
     "sep25": {
-        "items": ["Roti Tawar", "Telur Ayam", "Cream Soup Sayuran", "Keju Slice", "Buah Jeruk"],
+        "items": [
+            "Roti Tawar",
+            "Telur Ayam",
+            "Cream Soup Sayuran",
+            "Keju Slice",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "429 kkal", "protein": "41.1 g", "lemak": "13.8 g", "karbo": "66.4 g", "serat": "4.2 g" },
-            "kecil": { "energi": "429 kkal", "protein": "14.1 g", "lemak": "13.8 g", "karbo": "66.4 g", "serat": "4.2 g" }
+            "besar": {
+                "energi": "429 kkal",
+                "protein": "41.1 g",
+                "lemak": "13.8 g",
+                "karbo": "66.4 g",
+                "serat": "4.2 g"
+            },
+            "kecil": {
+                "energi": "429 kkal",
+                "protein": "14.1 g",
+                "lemak": "13.8 g",
+                "karbo": "66.4 g",
+                "serat": "4.2 g"
+            }
         },
         "benefits": [
             "Sumber protein lengkap dari telur dan keju untuk membantu pembentukan jaringan otot dan kesehatan tulang.",
@@ -145,10 +404,28 @@
         ]
     },
     "sep28": {
-        "items": ["Nasi Putih", "Chicken Cordon Blue", "Cah Jagung Manis Wortel", "Tahu Semur", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Cordon Blue",
+            "Cah Jagung Manis Wortel",
+            "Tahu Semur",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "772.1 kkal", "protein": "18.4 g", "lemak": "30.3 g", "karbo": "95.9 g", "serat": "6.2 g" },
-            "kecil": { "energi": "592.4 kkal", "protein": "15.4 g", "lemak": "30.1 g", "karbo": "56.1 g", "serat": "5.6 g" }
+            "besar": {
+                "energi": "772.1 kkal",
+                "protein": "18.4 g",
+                "lemak": "30.3 g",
+                "karbo": "95.9 g",
+                "serat": "6.2 g"
+            },
+            "kecil": {
+                "energi": "592.4 kkal",
+                "protein": "15.4 g",
+                "lemak": "30.1 g",
+                "karbo": "56.1 g",
+                "serat": "5.6 g"
+            }
         },
         "benefits": [
             "Kombinasi Chicken Cordon Blue dan tahu semur menyediakan asupan protein serta energi yang cukup untuk menunjang aktivitas seharian.",
@@ -156,10 +433,28 @@
         ]
     },
     "sep29": {
-        "items": ["Nasi Putih", "Ayam Bumbu Sate", "Timun Dadu", "Tempe Mendoan", "Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Bumbu Sate",
+            "Timun Dadu",
+            "Tempe Mendoan",
+            "Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "897.4 kkal", "protein": "24.6 g", "lemak": "30.3 g", "karbo": "113.6 g", "serat": "5.1 g" },
-            "kecil": { "energi": "717.7 kkal", "protein": "21.6 g", "lemak": "30.1 g", "karbo": "73.8 g", "serat": "4.5 g" }
+            "besar": {
+                "energi": "897.4 kkal",
+                "protein": "24.6 g",
+                "lemak": "30.3 g",
+                "karbo": "113.6 g",
+                "serat": "5.1 g"
+            },
+            "kecil": {
+                "energi": "717.7 kkal",
+                "protein": "21.6 g",
+                "lemak": "30.1 g",
+                "karbo": "73.8 g",
+                "serat": "4.5 g"
+            }
         },
         "benefits": [
             "Kombinasi ayam bumbu sate dan tempe mendoan memberikan asupan protein tinggi yang baik untuk pembentukan dan pemulihan jaringan tubuh.",
@@ -167,10 +462,28 @@
         ]
     },
     "sep30": {
-        "items": ["Nasi Putih", "Telur Ayam Bumbu Pontianak", "Cah Labu Siam", "Susu Full Cream", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Telur Ayam Bumbu Pontianak",
+            "Cah Labu Siam",
+            "Susu Full Cream",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "656.5 kkal", "protein": "19.9 g", "lemak": "12.1 g", "karbo": "103.5 g", "serat": "6.8 g" },
-            "kecil": { "energi": "510.2 kkal", "protein": "16.9 g", "lemak": "10.3 g", "karbo": "63 g", "serat": "6.2 g" }
+            "besar": {
+                "energi": "656.5 kkal",
+                "protein": "19.9 g",
+                "lemak": "12.1 g",
+                "karbo": "103.5 g",
+                "serat": "6.8 g"
+            },
+            "kecil": {
+                "energi": "510.2 kkal",
+                "protein": "16.9 g",
+                "lemak": "10.3 g",
+                "karbo": "63 g",
+                "serat": "6.2 g"
+            }
         },
         "benefits": [
             "Kombinasi telur bumbu pontianak dan susu full cream memberikan asupan protein serta kalsium yang baik untuk kekuatan tulang dan energi.",
@@ -178,10 +491,28 @@
         ]
     },
     "okt1": {
-        "items": ["Nasi Putih", "Ayam Serundeng", "Cah Pakcoy Wortel", "Tempe Orek", "Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Serundeng",
+            "Cah Pakcoy Wortel",
+            "Tempe Orek",
+            "Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "865 kkal", "protein": "35.5 g", "lemak": "23.3 g", "karbo": "121.1 g", "serat": "4.9 g" },
-            "kecil": { "energi": "683.5 kkal", "protein": "32.5 g", "lemak": "23.1 g", "karbo": "81.3 g", "serat": "4.3 g" }
+            "besar": {
+                "energi": "865 kkal",
+                "protein": "35.5 g",
+                "lemak": "23.3 g",
+                "karbo": "121.1 g",
+                "serat": "4.9 g"
+            },
+            "kecil": {
+                "energi": "683.5 kkal",
+                "protein": "32.5 g",
+                "lemak": "23.1 g",
+                "karbo": "81.3 g",
+                "serat": "4.3 g"
+            }
         },
         "benefits": [
             "Kombinasi ayam serundeng dan tempe orek memberikan asupan protein tinggi dan karbohidrat yang optimal untuk pembentukan energi harian.",
@@ -189,10 +520,28 @@
         ]
     },
     "okt2": {
-        "items": ["Kentang", "Dimsum Ayam", "Bumbu Kacang", "Kol", "Jeruk"],
+        "items": [
+            "Kentang",
+            "Dimsum Ayam",
+            "Bumbu Kacang",
+            "Kol",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "562,8 kkal", "protein": "17,6 g", "lemak": "24,1 g", "karbo": "44 g", "serat": "7,1 g" },
-            "kecil": { "energi": "512,80 kkal", "protein": "17,30 g", "lemak": "24,10 g", "karbo": "40,80 g", "serat": "6,9 g" }
+            "besar": {
+                "energi": "562,8 kkal",
+                "protein": "17,6 g",
+                "lemak": "24,1 g",
+                "karbo": "44 g",
+                "serat": "7,1 g"
+            },
+            "kecil": {
+                "energi": "512,80 kkal",
+                "protein": "17,30 g",
+                "lemak": "24,10 g",
+                "karbo": "40,80 g",
+                "serat": "6,9 g"
+            }
         },
         "benefits": [
             "Kentang rebus dan dimsum ayam menyediakan kombinasi karbohidrat kompleks serta protein yang pas untuk memenuhi kebutuhan energi harian.",
@@ -200,10 +549,28 @@
         ]
     },
     "okt5": {
-        "items": ["Nasi Putih", "Ayam Goreng Ketumbar", "Cah Wortel Pakcoy", "Tahu Kecap", "Anggur"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Goreng Ketumbar",
+            "Cah Wortel Pakcoy",
+            "Tahu Kecap",
+            "Anggur"
+        ],
         "nutrition": {
-            "besar": { "energi": "794,8 Kkal", "protein": "29,5 gram", "lemak": "23,4 gram", "karbo": "120,6 gram", "serat": "5,5 gram" },
-            "kecil": { "energi": "614,7 Kkal", "protein": "26,5 gram", "lemak": "23,2 gram", "karbo": "73,1 gram", "serat": "4,9 gram" }
+            "besar": {
+                "energi": "794,8 Kkal",
+                "protein": "29,5 gram",
+                "lemak": "23,4 gram",
+                "karbo": "120,6 gram",
+                "serat": "5,5 gram"
+            },
+            "kecil": {
+                "energi": "614,7 Kkal",
+                "protein": "26,5 gram",
+                "lemak": "23,2 gram",
+                "karbo": "73,1 gram",
+                "serat": "4,9 gram"
+            }
         },
         "benefits": [
             "Ayam goreng ketumbar dan tahu kecap kaya akan protein serta karbohidrat dari nasi putih untuk memberikan stamina dan energi optimal seharian.",
@@ -211,10 +578,28 @@
         ]
     },
     "okt8": {
-        "items": ["Nasi Putih", "Kari Telur Ayam", "Pakcoy Jagung", "Tahu Pong Crispy", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Kari Telur Ayam",
+            "Pakcoy Jagung",
+            "Tahu Pong Crispy",
+            "Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "656,5 kkal", "protein": "19,4 gram", "lemak": "24,3 gram", "karbo": "103,5 gram", "serat": "5,8 gram" },
-            "kecil": { "energi": "510,2 Kkal", "protein": "16,4 gram", "lemak": "22,5 gram", "karbo": "57,5 gram", "serat": "5,2 gram" }
+            "besar": {
+                "energi": "656,5 kkal",
+                "protein": "19,4 gram",
+                "lemak": "24,3 gram",
+                "karbo": "103,5 gram",
+                "serat": "5,8 gram"
+            },
+            "kecil": {
+                "energi": "510,2 Kkal",
+                "protein": "16,4 gram",
+                "lemak": "22,5 gram",
+                "karbo": "57,5 gram",
+                "serat": "5,2 gram"
+            }
         },
         "benefits": [
             "Kari telur ayam dan tahu pong crispy memberikan kombinasi protein serta energi karbohidrat dari nasi putih untuk menunjang daya tahan tubuh dan aktivitas harian.",
@@ -222,10 +607,28 @@
         ]
     },
     "okt9": {
-        "items": ["Potato Chesee Ball", "Bubur Kacang Hijau", "Bubur Sumsum Mutiara", "Susu Full Cream", "Apel"],
+        "items": [
+            "Potato Chesee Ball",
+            "Bubur Kacang Hijau",
+            "Bubur Sumsum Mutiara",
+            "Susu Full Cream",
+            "Apel"
+        ],
         "nutrition": {
-            "besar": { "energi": "367,4kkal", "protein": "10,8 gram", "lemak": "4,7 gram", "karbo": "77,1 gram", "serat": "7,7 gram" },
-            "kecil": { "energi": "367,4 Kkal", "protein": "10,8 gram", "lemak": "4,7 gram", "karbo": "77,1 gram", "serat": "7,7 gram" }
+            "besar": {
+                "energi": "367,4kkal",
+                "protein": "10,8 gram",
+                "lemak": "4,7 gram",
+                "karbo": "77,1 gram",
+                "serat": "7,7 gram"
+            },
+            "kecil": {
+                "energi": "367,4 Kkal",
+                "protein": "10,8 gram",
+                "lemak": "4,7 gram",
+                "karbo": "77,1 gram",
+                "serat": "7,7 gram"
+            }
         },
         "benefits": [
             "Potato Cheese Ball dan bubur sumsum mutiara menyediakan karbohidrat cepat serap serta protein untuk pemulihan energi harian.",
@@ -233,10 +636,29 @@
         ]
     },
     "okt19": {
-        "items": ["Nasi", "Chicken Crispy Fillet", "Cah Wortel Kol Putih", "Tahu bumbu kecap", "Sambal tomat", "Buah Jeruk"],
+        "items": [
+            "Nasi",
+            "Chicken Crispy Fillet",
+            "Cah Wortel Kol Putih",
+            "Tahu bumbu kecap",
+            "Sambal tomat",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "770,3 kkal", "protein": "18 gr", "lemak": "20,2 gr", "karbo": "96,4 gr", "serat": "5,6 gr" },
-            "kecil": { "energi": "590,6 kkal", "protein": "15 gr", "lemak": "20 gr", "karbo": "56,6 gr", "serat": "5 gr" }
+            "besar": {
+                "energi": "770,3 kkal",
+                "protein": "18 gr",
+                "lemak": "20,2 gr",
+                "karbo": "96,4 gr",
+                "serat": "5,6 gr"
+            },
+            "kecil": {
+                "energi": "590,6 kkal",
+                "protein": "15 gr",
+                "lemak": "20 gr",
+                "karbo": "56,6 gr",
+                "serat": "5 gr"
+            }
         },
         "benefits": [
             "Chicken crispy fillet dan tahu bumbu kecap memberikan asupan protein seimbang serta energi karbohidrat dari nasi untuk aktivitas harian.",
@@ -244,10 +666,28 @@
         ]
     },
     "okt20": {
-        "items": ["Nasi Putih", "Opor Ayam Tanpa Santan", "Cah Jagung Putren Labu siam", "Tahu Krispy", "Buah Anggur"],
+        "items": [
+            "Nasi Putih",
+            "Opor Ayam Tanpa Santan",
+            "Cah Jagung Putren Labu siam",
+            "Tahu Krispy",
+            "Buah Anggur"
+        ],
         "nutrition": {
-            "besar": { "energi": "750,6 kkal", "protein": "27,1 gr", "lemak": "23,2 gr", "karbo": "112,9 gr", "serat": "4,5 gr" },
-            "kecil": { "energi": "570,9 kkal", "protein": "24,1 gr", "lemak": "23 gr", "karbo": "73,1 gr", "serat": "3,9 gr" }
+            "besar": {
+                "energi": "750,6 kkal",
+                "protein": "27,1 gr",
+                "lemak": "23,2 gr",
+                "karbo": "112,9 gr",
+                "serat": "4,5 gr"
+            },
+            "kecil": {
+                "energi": "570,9 kkal",
+                "protein": "24,1 gr",
+                "lemak": "23 gr",
+                "karbo": "73,1 gr",
+                "serat": "3,9 gr"
+            }
         },
         "benefits": [
             "Opor ayam tanpa santan dan tahu krispy menyediakan asupan protein tinggi yang lebih sehat serta energi karbohidrat dari nasi putih untuk aktivitas harian.",
@@ -255,10 +695,31 @@
         ]
     },
     "okt21": {
-        "items": ["Nasi Putih", "Sate Ayam Tanpa Tusuk", "Tahu Kremes", "Timun Dadu", "Buah Anggur", "Buah Jeruk", "Saus Kacang", "Sambal Taichan"],
+        "items": [
+            "Nasi Putih",
+            "Sate Ayam Tanpa Tusuk",
+            "Tahu Kremes",
+            "Timun Dadu",
+            "Buah Anggur",
+            "Buah Jeruk",
+            "Saus Kacang",
+            "Sambal Taichan"
+        ],
         "nutrition": {
-            "besar": { "energi": "656,5 kkal", "protein": "25,8 gr", "lemak": "24,3 gr", "karbo": "103,5 gr", "serat": "5,8 gr" },
-            "kecil": { "energi": "510,2 kkal", "protein": "22,8 gr", "lemak": "22,5 gr", "karbo": "57,5 gr", "serat": "5,2 gr" }
+            "besar": {
+                "energi": "656,5 kkal",
+                "protein": "25,8 gr",
+                "lemak": "24,3 gr",
+                "karbo": "103,5 gr",
+                "serat": "5,8 gr"
+            },
+            "kecil": {
+                "energi": "510,2 kkal",
+                "protein": "22,8 gr",
+                "lemak": "22,5 gr",
+                "karbo": "57,5 gr",
+                "serat": "5,2 gr"
+            }
         },
         "benefits": [
             "Sate ayam tanpa tusuk dan tahu kremes menyediakan sumber protein berkualitas tinggi serta energi untuk mendukung aktivitas harian.",
@@ -266,10 +727,28 @@
         ]
     },
     "okt22": {
-        "items": ["Nasi Putih", "Telur Ayam Bumbu Woku", "Tumis Sawi Putih Wortel", "Tempe Orek", "Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Telur Ayam Bumbu Woku",
+            "Tumis Sawi Putih Wortel",
+            "Tempe Orek",
+            "Kelengkeng"
+        ],
         "nutrition": {
-            "besar": { "energi": "656,5 kkal", "protein": "25,8 gr", "lemak": "24,3 gr", "karbo": "103,5 gr", "serat": "5,8 gr" },
-            "kecil": { "energi": "510,2 kkal", "protein": "22,8 gr", "lemak": "22,5 gr", "karbo": "57,5 gr", "serat": "5,2 gr" }
+            "besar": {
+                "energi": "656,5 kkal",
+                "protein": "25,8 gr",
+                "lemak": "24,3 gr",
+                "karbo": "103,5 gr",
+                "serat": "5,8 gr"
+            },
+            "kecil": {
+                "energi": "510,2 kkal",
+                "protein": "22,8 gr",
+                "lemak": "22,5 gr",
+                "karbo": "57,5 gr",
+                "serat": "5,2 gr"
+            }
         },
         "benefits": [
             "Telur ayam bumbu woku dan tempe orek memberikan asupan protein berkualitas serta energi untuk mendukung aktivitas harian.",
@@ -277,10 +756,29 @@
         ]
     },
     "okt23": {
-        "items": ["Roti Burger", "Chicken Katsu", "Timun", "Keju Slice", "Strawberry & Anggur", "Saus"],
+        "items": [
+            "Roti Burger",
+            "Chicken Katsu",
+            "Timun",
+            "Keju Slice",
+            "Strawberry & Anggur",
+            "Saus"
+        ],
         "nutrition": {
-            "besar": { "energi": "543.1 kkal", "protein": "15,2 gram", "lemak": "17 gram", "karbo": "47,9 gram", "serat": "5,8 gram" },
-            "kecil": { "energi": "500 Kkal", "protein": "15,2 gram", "lemak": "17 gram", "karbo": "47,9 gram", "serat": "5,8 gram" }
+            "besar": {
+                "energi": "543.1 kkal",
+                "protein": "15,2 gram",
+                "lemak": "17 gram",
+                "karbo": "47,9 gram",
+                "serat": "5,8 gram"
+            },
+            "kecil": {
+                "energi": "500 Kkal",
+                "protein": "15,2 gram",
+                "lemak": "17 gram",
+                "karbo": "47,9 gram",
+                "serat": "5,8 gram"
+            }
         },
         "benefits": [
             "Roti burger, chicken katsu, dan keju slice memberikan kombinasi karbohidrat dan protein yang lezat serta mengenyangkan untuk energi harian.",
@@ -288,10 +786,28 @@
         ]
     },
     "okt26": {
-        "items": ["Nasi Putih", "Ayam Kremes", "Cah Labu Siam Wortel", "Tahu sc Kecap", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Kremes",
+            "Cah Labu Siam Wortel",
+            "Tahu sc Kecap",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "702,2 kkal", "protein": "27 g", "lemak": "23,1 g", "karbo": "96,5 g", "serat": "6,1 g" },
-            "kecil": { "energi": "553,7 kkal", "protein": "24,9 g", "lemak": "23 g", "karbo": "63,6 g", "serat": "5,3 g" }
+            "besar": {
+                "energi": "702,2 kkal",
+                "protein": "27 g",
+                "lemak": "23,1 g",
+                "karbo": "96,5 g",
+                "serat": "6,1 g"
+            },
+            "kecil": {
+                "energi": "553,7 kkal",
+                "protein": "24,9 g",
+                "lemak": "23 g",
+                "karbo": "63,6 g",
+                "serat": "5,3 g"
+            }
         },
         "benefits": [
             "Ayam kremes dan tahu saus kecap memberikan asupan protein tinggi serta energi karbohidrat dari nasi putih untuk menunjang aktivitas fisik sepanjang hari.",
@@ -299,10 +815,28 @@
         ]
     },
     "okt27": {
-        "items": ["Nasi Putih", "Chicken Katsu", "Timun Dadu", "Tahu Semur", "Buah Anggur"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Katsu",
+            "Timun Dadu",
+            "Tahu Semur",
+            "Buah Anggur"
+        ],
         "nutrition": {
-            "besar": { "energi": "746 kkal", "protein": "18,8 g", "lemak": "25,5 g", "karbo": "114,2 g", "serat": "6 g" },
-            "kecil": { "energi": "566,3 kkal", "protein": "15,8 g", "lemak": "25,3 g", "karbo": "74,4 g", "serat": "5,4 g" }
+            "besar": {
+                "energi": "746 kkal",
+                "protein": "18,8 g",
+                "lemak": "25,5 g",
+                "karbo": "114,2 g",
+                "serat": "6 g"
+            },
+            "kecil": {
+                "energi": "566,3 kkal",
+                "protein": "15,8 g",
+                "lemak": "25,3 g",
+                "karbo": "74,4 g",
+                "serat": "5,4 g"
+            }
         },
         "benefits": [
             "Chicken katsu dan tahu semur menyediakan sumber protein berkualitas tinggi yang dipadukan dengan karbohidrat nasi putih untuk energi harian.",
@@ -310,9 +844,21 @@
         ]
     },
     "okt28": {
-        "items": ["Nasi Putih", "Ayam BB Kecap", "Cah Wortel Kol", "Tahu Balado", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Ayam BB Kecap",
+            "Cah Wortel Kol",
+            "Tahu Balado",
+            "Buah Jeruk"
+        ],
         "nutrition": {
-            "besar": { "energi": "697 kkal", "protein": "26,9 g", "lemak": "23,1 g", "karbo": "95,8 g", "serat": "5,6 g" },
+            "besar": {
+                "energi": "697 kkal",
+                "protein": "26,9 g",
+                "lemak": "23,1 g",
+                "karbo": "95,8 g",
+                "serat": "5,6 g"
+            },
             "kecil": {
                 "energi": "517,3 kkal",
                 "protein": "23,9 g",
@@ -327,7 +873,13 @@
         ]
     },
     "okt29": {
-        "items": ["Nasi Putih", "Telur Balado", "Cah Sawi Jagung", "Tempe orek", "Buah kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Telur Balado",
+            "Cah Sawi Jagung",
+            "Tempe orek",
+            "Buah kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "526,8 kkal",
@@ -350,7 +902,13 @@
         ]
     },
     "okt30": {
-        "items": ["Kentang Steam", "Dimsum Ayam", "Kol Steam", "Tahu Goreng", "Buah Jeruk"],
+        "items": [
+            "Kentang Steam",
+            "Dimsum Ayam",
+            "Kol Steam",
+            "Tahu Goreng",
+            "Buah Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "526,8 kkal",
@@ -373,7 +931,13 @@
         ]
     },
     "nov2": {
-        "items": ["Nasi Putih", "Chicken Ball sc Teriyaki", "Cah Wortel Keputren", "Tahu Goreng", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Ball sc Teriyaki",
+            "Cah Wortel Keputren",
+            "Tahu Goreng",
+            "Buah Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "641 kkal",
@@ -396,7 +960,14 @@
         ]
     },
     "nov3": {
-        "items": ["Nasi Putih", "Ayam Serundeng", "Cah Kol Wortel", "Tahu Bumbu Kecap", "Kelengkeng", "Sambal Hijau"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Serundeng",
+            "Cah Kol Wortel",
+            "Tahu Bumbu Kecap",
+            "Kelengkeng",
+            "Sambal Hijau"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "793 kkal",
@@ -419,7 +990,13 @@
         ]
     },
     "nov4": {
-        "items": ["Nasi Putih", "Ayam sc Asam manis", "Sayur Sawi Wortel", "Tahu Goreng", "Pisang"],
+        "items": [
+            "Nasi Putih",
+            "Ayam sc Asam manis",
+            "Sayur Sawi Wortel",
+            "Tahu Goreng",
+            "Pisang"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "692,1 kkal",
@@ -442,7 +1019,13 @@
         ]
     },
     "nov5": {
-        "items": ["Kimbab", "Chicken Katsu", "Tahu sc Lada Hitam", "Buah Jeruk", "Saus Tomat/Sambal"],
+        "items": [
+            "Kimbab",
+            "Chicken Katsu",
+            "Tahu sc Lada Hitam",
+            "Buah Jeruk",
+            "Saus Tomat/Sambal"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "692,4 kkal",
@@ -465,7 +1048,13 @@
         ]
     },
     "nov6": {
-        "items": ["Nasi Putih", "Semur Telur Ayam", "Tempe Orek", "Cah Sawi Jagung Pipil", "Buah Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Semur Telur Ayam",
+            "Tempe Orek",
+            "Cah Sawi Jagung Pipil",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "656,5 kkal",
@@ -488,7 +1077,13 @@
         ]
     },
     "nov9": {
-        "items": ["Nasi Putih", "Semur Bola-bola daging ayam", "Cah putren wortel", "Tahu Goreng", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Semur Bola-bola daging ayam",
+            "Cah putren wortel",
+            "Tahu Goreng",
+            "Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "641 kkal",
@@ -511,7 +1106,13 @@
         ]
     },
     "nov10": {
-        "items": ["Nasi Putih", "Ayam Bumbu Sate", "Timun Dadu", "Tempe Goreng", "Buah Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Bumbu Sate",
+            "Timun Dadu",
+            "Tempe Goreng",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "798,4 kkal",
@@ -534,7 +1135,13 @@
         ]
     },
     "nov11": {
-        "items": ["Nasi Putih", "Ayam Betutu", "Cah Buncis Wortel", "Tahu Pong Sambal Goreng", "Jeruk Manis"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Betutu",
+            "Cah Buncis Wortel",
+            "Tahu Pong Sambal Goreng",
+            "Jeruk Manis"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "697 kkal",
@@ -557,7 +1164,13 @@
         ]
     },
     "nov12": {
-        "items": ["Nasi Putih", "Chicken Cordon Blue", "Cah Jagung manis wortel", "Tahu semur", "Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Cordon Blue",
+            "Cah Jagung manis wortel",
+            "Tahu semur",
+            "Kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "772,1 kkal",
@@ -580,7 +1193,13 @@
         ]
     },
     "nov13": {
-        "items": ["Nasi Putih", "Telur Bacem", "Cah Sawi Putih Jagung Pipil", "Tempe Orek", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Telur Bacem",
+            "Cah Sawi Putih Jagung Pipil",
+            "Tempe Orek",
+            "Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "656,5 kkal",
@@ -603,7 +1222,13 @@
         ]
     },
     "nov16": {
-        "items": ["Nasi Putih", "Ayam Goreng Ketumbar", "Tumis Wortel Jagung Pipil", "Tahu sc Kecap", "Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Ayam Goreng Ketumbar",
+            "Tumis Wortel Jagung Pipil",
+            "Tahu sc Kecap",
+            "Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "702,2 kkal",
@@ -626,7 +1251,13 @@
         ]
     },
     "nov17": {
-        "items": ["Nasi", "Daging sapi Sc teriyaki", "Tempe mendoan", "Cah buncis wortel", "Buah Kelengkeng"],
+        "items": [
+            "Nasi",
+            "Daging sapi Sc teriyaki",
+            "Tempe mendoan",
+            "Cah buncis wortel",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "806,1 kkal",
@@ -649,7 +1280,13 @@
         ]
     },
     "nov18": {
-        "items": ["Nasi Putih", "Chicken Katsu", "Curry Wortel Kentang", "Tahu sc Lada hitam", "Buah Jeruk"],
+        "items": [
+            "Nasi Putih",
+            "Chicken Katsu",
+            "Curry Wortel Kentang",
+            "Tahu sc Lada hitam",
+            "Buah Jeruk"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "692 kkal",
@@ -672,7 +1309,14 @@
         ]
     },
     "nov19": {
-        "items": ["Nasi Putih", "Semur Telur", "Ayam", "Tempe Orek", "Cah Buncis", "Buah Kelengkeng"],
+        "items": [
+            "Nasi Putih",
+            "Semur Telur",
+            "Ayam",
+            "Tempe Orek",
+            "Cah Buncis",
+            "Buah Kelengkeng"
+        ],
         "nutrition": {
             "besar": {
                 "energi": "656,5 kkal",
@@ -811,35 +1455,35 @@
             "Cah jagung pipil wortel dan buah jeruk kaya akan serat, vitamin C, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     },
-"nov26": {
-"items": [
-"Nasi",
-"Telur bumbu kare",
-"Cah Sawi putih jagung pipil",
-"Tahu oseng kecap/cabai hijau",
-"Kelengkeng"
-],
-"nutrition": {
-"besar": {
-"energi": "656,5 kkal",
-"protein": "26 gram",
-"lemak": "24,4 gram",
-"karbo": "103,5 gram",
-"serat": "4,7 gram"
-},
-"kecil": {
-"energi": "510,2 kkal",
-"protein": "23 gram",
-"lemak": "22,6 gram",
-"karbo": "74,6 gram",
-"serat": "4,1 gram"
-}
-},
-"benefits": [
-"Telur bumbu kare dan tahu oseng kecap/cabai hijau menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
-"Cah sawi putih jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan daya tahan tubuh."
-]
-},
+    "nov26": {
+        "items": [
+            "Nasi",
+            "Telur bumbu kare",
+            "Cah Sawi putih jagung pipil",
+            "Tahu oseng kecap/cabai hijau",
+            "Kelengkeng"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "656,5 kkal",
+                "protein": "26 gram",
+                "lemak": "24,4 gram",
+                "karbo": "103,5 gram",
+                "serat": "4,7 gram"
+            },
+            "kecil": {
+                "energi": "510,2 kkal",
+                "protein": "23 gram",
+                "lemak": "22,6 gram",
+                "karbo": "74,6 gram",
+                "serat": "4,1 gram"
+            }
+        },
+        "benefits": [
+            "Telur bumbu kare dan tahu oseng kecap/cabai hijau menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
+            "Cah sawi putih jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan daya tahan tubuh."
+        ]
+    },
     "nov27": {
         "items": [
             "Roti Tawar",
@@ -928,7 +1572,6 @@
             "Cah wortel sawi putih dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     },
-
     "des2": {
         "items": [
             "Nasi",
@@ -987,6 +1630,34 @@
             "Ayam opor tanpa santan dan orek tempe menyediakan sumber protein hewani serta nabati yang lebih ringan lemak namun tetap tinggi dan dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
             "Cah labu siam jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
+    },
+    "des4": {
+        "items": [
+            "Nasi",
+            "Ayam Bumbu Sate",
+            "Dadu Timun",
+            "Tempe mendoan",
+            "Kelengkeng"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "768 kkal",
+                "protein": "24,6 gram",
+                "lemak": "20,3 gram",
+                "karbo": "113,6 gram",
+                "serat": "5,1 gram"
+            },
+            "kecil": {
+                "energi": "588,4 kkal",
+                "protein": "21,6 gram",
+                "lemak": "20,1 gram",
+                "karbo": "73,8 gram",
+                "serat": "4,5 gram"
+            }
+        },
+        "benefits": [
+            "Ayam Bumbu Sate dan Tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat Nasi untuk mencukupi kebutuhan energi harian.",
+            "Dadu Timun dan buah Kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+        ]
     }
 }
-    
