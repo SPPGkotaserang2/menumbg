@@ -987,5 +987,34 @@
             "Ayam opor tanpa santan dan orek tempe menyediakan sumber protein hewani serta nabati yang lebih ringan lemak namun tetap tinggi dan dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
             "Cah labu siam jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
+    },
+    "des4": {
+        "items": [
+            "Nasi",
+            "Ayam Bumbu Sate",
+            "Dadu Timun",
+            "Tempe mendoan",
+            "Kelengkeng"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "768 kkal",
+                "protein": "24,6 gram",
+                "lemak": "20,3 gram",
+                "karbo": "113,6 gram",
+                "serat": "5,1 gram"
+            },
+            "kecil": {
+                "energi": "588,4 kkal",
+                "protein": "21,6 gram",
+                "lemak": "20,1 gram",
+                "karbo": "73,8 gram",
+                "serat": "4,5 gram"
+            }
+        },
+        "benefits": [
+            "Ayam bumbu sate dan tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
+            "Dadu timun dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+        ]
     }
 }
