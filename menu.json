@@ -1662,31 +1662,31 @@
     },
     "des7": {
         "items": [
-            "Nasi",
-            "Ayam Bumbu Sate",
-            "Dadu Timun",
-            "Tempe mendoan",
-            "Kelengkeng"
+            "Nasi Putih",
+            "Ayam sc BBQ & Tahu lada hitam",
+            "Cah buncis jagung pipil",
+            "Jeruk",
+            "Sc BBQ"
         ],
         "nutrition": {
             "besar": {
-                "energi": "768 kkal",
-                "protein": "24,6 gram",
-                "lemak": "20,3 gram",
-                "karbo": "113,6 gram",
-                "serat": "5,1 gram"
+                "energi": "692,1 kkal",
+                "protein": "28,3 gr",
+                "lemak": "18,3 gr",
+                "karbo": "102,9 gr",
+                "serat": "6,5 gr"
             },
             "kecil": {
-                "energi": "588,4 kkal",
-                "protein": "21,6 gram",
-                "lemak": "20,1 gram",
-                "karbo": "73,8 gram",
-                "serat": "4,5 gram"
+                "energi": "569,1 kkal",
+                "protein": "25,3 gr",
+                "lemak": "18,1 gr",
+                "karbo": "63,1 gr",
+                "serat": "6 gr"
             }
         },
         "benefits": [
-            "Ayam Bumbu Sate dan Tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat Nasi untuk mencukupi kebutuhan energi harian.",
-            "Dadu Timun dan buah Kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+            "Ayam saus BBQ dan tahu lada hitam menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi putih untuk mencukupi kebutuhan energi harian.",
+            "Cah buncis jagung pipil dan buah jeruk kaya akan serat, vitamin C, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     }
 }
