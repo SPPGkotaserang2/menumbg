@@ -1689,3 +1689,33 @@
             "Cah buncis jagung pipil dan buah jeruk kaya akan serat, vitamin C, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     },
+    "des8": {
+        "items": [
+            "Nasi putih",
+            "Beef slice teriyaki",
+            "Tempe goreng ketumbar",
+            "Timun dadu",
+            "Buah Kelengkeng"
+        ],
+        "nutrition": {
+            "besar": {
+                "energi": "788,6 kkal",
+                "protein": "29,9 gr",
+                "lemak": "26,9 gr",
+                "karbo": "124,1 gr",
+                "serat": "6 gr"
+            },
+            "kecil": {
+                "energi": "707,4 kkal",
+                "protein": "27,1 gr",
+                "lemak": "26,8 gr",
+                "karbo": "85,5 gr",
+                "serat": "5,6 gr"
+            }
+        },
+        "benefits": [
+            "Beef slice teriyaki dan tempe goreng ketumbar menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi putih untuk mencukupi kebutuhan energi harian.",
+            "Timun dadu dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+        ]
+    }
+}
