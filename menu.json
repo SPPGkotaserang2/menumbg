@@ -1749,31 +1749,31 @@
     },
     "des10": {
         "items": [
-            "Nasi",
-            "Ayam Bumbu Sate",
-            "Dadu Timun",
-            "Tempe mendoan",
+            "Nasi putih",
+            "Telur Ayam bb kecap/balado",
+            "Cah wortel kol",
+            "Tempe oseng kecap",
             "Kelengkeng"
         ],
         "nutrition": {
             "besar": {
-                "energi": "768 kkal",
-                "protein": "24,6 gram",
-                "lemak": "20,3 gram",
-                "karbo": "113,6 gram",
-                "serat": "5,1 gram"
+                "energi": "656,5 kkal",
+                "protein": "26 gr",
+                "lemak": "24,4 gr",
+                "karbo": "103,5 gr",
+                "serat": "4,7 gr"
             },
             "kecil": {
-                "energi": "588,4 kkal",
-                "protein": "21,6 gram",
-                "lemak": "20,1 gram",
-                "karbo": "73,8 gram",
-                "serat": "4,5 gram"
+                "energi": "510,2 kkal",
+                "protein": "23 gr",
+                "lemak": "22,6 gr",
+                "karbo": "74,6 gr",
+                "serat": "4,1 gr"
             }
         },
         "benefits": [
-            "Ayam Bumbu Sate dan Tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat Nasi untuk mencukupi kebutuhan energi harian.",
-            "Dadu Timun dan buah Kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+            "Telur ayam bumbu kecap/balado dan tempe oseng kecap menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi putih untuk mencukupi kebutuhan energi harian.",
+            "Cah wortel kol dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     }
 }
