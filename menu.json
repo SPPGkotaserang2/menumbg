@@ -1776,33 +1776,33 @@
             "Cah wortel kol dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     },
-    "des11": {
+      "des11": {
         "items": [
-            "Nasi",
-            "Ayam Bumbu Sate",
-            "Dadu Timun",
-            "Tempe mendoan",
+            "Nasi Putih",
+            "Tongseng Ayam",
+            "Cah sawi putih jagung pipil",
+            "Tempe orek",
             "Kelengkeng"
         ],
         "nutrition": {
             "besar": {
-                "energi": "768 kkal",
-                "protein": "24,6 gram",
-                "lemak": "20,3 gram",
-                "karbo": "113,6 gram",
-                "serat": "5,1 gram"
+                "energi": "702,6 kkal",
+                "protein": "20,4 gr",
+                "lemak": "18,4 gr",
+                "karbo": "114,8 gr",
+                "serat": "6 gr"
             },
             "kecil": {
-                "energi": "588,4 kkal",
-                "protein": "21,6 gram",
-                "lemak": "20,1 gram",
-                "karbo": "73,8 gram",
-                "serat": "4,5 gram"
+                "energi": "522,9 kkal",
+                "protein": "20,2 gr",
+                "lemak": "15,4 gr",
+                "karbo": "75 gr",
+                "serat": "5 gr"
             }
         },
         "benefits": [
-            "Ayam Bumbu Sate dan Tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat Nasi untuk mencukupi kebutuhan energi harian.",
-            "Dadu Timun dan buah Kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+            "Tongseng ayam dan tempe orek menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi putih untuk mencukupi kebutuhan energi harian.",
+            "Cah sawi putih jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     }
 }
