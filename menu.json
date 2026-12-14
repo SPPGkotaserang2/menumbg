@@ -1805,33 +1805,33 @@
             "Cah sawi putih jagung pipil dan buah kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     },
-    "des14": {
+     "des14": {
         "items": [
             "Nasi",
-            "Ayam Bumbu Sate",
-            "Dadu Timun",
-            "Tempe mendoan",
-            "Kelengkeng"
+            "Ayam Goreng sc Madu",
+            "Cah jagung buncis",
+            "Tahu sc lada hitam",
+            "Jeruk"
         ],
         "nutrition": {
             "besar": {
-                "energi": "768 kkal",
-                "protein": "24,6 gram",
-                "lemak": "20,3 gram",
-                "karbo": "113,6 gram",
-                "serat": "5,1 gram"
+                "energi": "692,1 kkal",
+                "protein": "28,3 gr",
+                "lemak": "18,3 gr",
+                "karbo": "102,9 gr",
+                "serat": "6 gr"
             },
             "kecil": {
-                "energi": "588,4 kkal",
-                "protein": "21,6 gram",
-                "lemak": "20,1 gram",
-                "karbo": "73,8 gram",
-                "serat": "4,5 gram"
+                "energi": "569,1 kkal",
+                "protein": "25,3 gr",
+                "lemak": "18,1 gr",
+                "karbo": "63,1 gr",
+                "serat": "5,9 gr"
             }
         },
         "benefits": [
-            "Ayam Bumbu Sate dan Tempe mendoan menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat Nasi untuk mencukupi kebutuhan energi harian.",
-            "Dadu Timun dan buah Kelengkeng kaya akan serat, vitamin, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
+            "Ayam goreng saus madu dan tahu saus lada hitam menyediakan sumber protein hewani serta nabati yang dipadukan dengan karbohidrat nasi untuk mencukupi kebutuhan energi harian.",
+            "Cah jagung buncis dan buah jeruk kaya akan serat, vitamin C, serta antioksidan yang baik untuk menjaga kesehatan pencernaan dan meningkatkan daya tahan tubuh."
         ]
     }
 }
